@@ -1,0 +1,1519 @@
+﻿\documentclass[12pt,leqno]{amsart}
+
+% Packages from the supplied template
+\usepackage{pifont}
+\usepackage{stmaryrd}
+\usepackage{dsfont}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\usepackage[bottom]{footmisc}
+\usepackage{verbatim}
+\usepackage{extarrows}
+\usepackage{mathtools}
+\usepackage{orcidlink}
+
+% Packages required by the manuscript
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\pdfstringdefDisableCommands{%
+  \def\C{C}%
+  \def\Q{Q}%
+  \def\Z{Z}%
+  \def\R{R}%
+  \def\wt{wt}%
+  \def\Vir{Vir}%
+}
+
+\oddsidemargin -.1in
+\evensidemargin -.1in
+\textwidth 6.5in
+\textheight 8.2in
+\linespread{1.3}
+\raggedbottom
+
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+
+% Theorem environments from the supplied template
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defi}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{notation}[thm]{Notation}
+
+% Mathematical notation
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Vir}{\operatorname{Vir}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\xqz}[1]{\lfloor #1 \rfloor}
+\renewcommand{\mod}{\operatorname{mod}}
+
+\def\Z{\mathbb{Z}}
+\def\N{\mathbb{N}}
+\def\A{\mathbb{A}}
+\def\C{\mathbb{C}}
+\def\R{\mathbb{R}}
+\def\Q{\mathbb{Q}}
+\def\F{\mathbb{F}}
+
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+
+\DeclareMathOperator{\Sym}{Sym}
+
+\title[The Icosahedral Orbifold $V_{L_2}^{A_5}$]{%
+$C_2$-Cofiniteness and Rationality of the Icosahedral Orbifold
+$V_{L_2}^{A_5}$}
+
+\author{Shun Xu~\orcidlink{0009-0006-8080-8107}}
+
+\address{School of Mathematical Sciences, Anhui University,
+Hefei, Anhui 230601, China}
+
+\email{shunxu@ahu.edu.cn}
+
+\subjclass[2020]{Primary 17B69; Secondary 17B68, 81T40}
+
+\keywords{vertex operator algebra, orbifold, $C_2$-cofiniteness,
+rationality, lattice vertex operator algebra, icosahedral group,
+Virasoro algebra}
+
+\begin{document}
+
+\begin{abstract}
+Let $L_2=\Z\alpha$ be the rank-one root lattice with
+$(\alpha,\alpha)=2$, and let $A_5$ act on the lattice vertex operator
+algebra $V_{L_2}$ through an icosahedral subgroup of
+$\Aut(V_{L_2})\cong PSL_2(\C)$. We prove that the fixed-point vertex
+operator algebra $V_{L_2}^{A_5}$ is $C_2$-cofinite and strongly
+rational. 
+\end{abstract}
+
+\maketitle
+
+
+\section{Introduction}
+\label{sec:introduction}
+
+Orbifold theory asks how finiteness and semisimplicity properties of a vertex operator algebra behave under passage to fixed points. If $V$ is a vertex operator algebra and $G\leq \Aut(V)$ is finite, the basic object is $V^G=\{v\in V\mid gv=v,\ \forall g\in G\}$. For cyclic groups, and more generally for finite solvable groups under standard hypotheses, $C_2$-cofiniteness and regularity are controlled by the work of Miyamoto and Carnahan--Miyamoto \cite{Miyamoto2015,CarnahanMiyamoto}. For non-solvable groups there is no analogous reduction through a normal series. The smallest nonabelian simple group $A_5$ is therefore a natural first test case for orbifold finiteness beyond the solvable regime.
+
+The significance of the $A_5$ case extends beyond the general orbifold problem; it is also an exceptional case in the classification program for rational vertex operator algebras of central charge $1$. The unitary rational conformal field theories at $c=1$ were classified in physics literature by Ginsparg and Kiritsis \cite{Ginsparg,Kiritsis}. In the VOA setting, this leads to rank-one lattice VOAs, their $\mathbb Z_2$-fixed-point subalgebras, and the exceptional polyhedral orbifolds $V_{L_2}^{A_4}$, $V_{L_2}^{S_4}$, and $V_{L_2}^{A_5}$. After characterizing $V_{L_2}^{A_4}$, Dong and Jiang reduced the remaining exceptional part of the $c=1$ classification to $V_{L_2}^{S_4}$ and $V_{L_2}^{A_5}$ \cite{DongJiangCharacterizationA4}. Thus these fixed-point algebras form the exceptional end of the $c=1$ classification picture.
+
+The rank-one lattice VOA attached to the $A_1$ root lattice contains this exceptional part in a rigid form. Let $L_2=\Z\alpha$ with $(\alpha,\alpha)=2$ and $V=V_{L_2}$. Its connected automorphism group is $PSL_2(\C)$, whose finite subgroups yield the classical rank-one orbifolds. Dong, Griess, and Ryba determined the structure of the exceptional $E$-series fixed-point algebras and obtained the decomposition
+\begin{equation}\label{eq:intro-DGR-decomposition}
+V_{L_2}\cong \bigoplus_{m\ge0}W_{2m+1}\otimes L(1,m^2),
+\end{equation}
+where $W_{2m+1}$ is the irreducible $SL_2(\C)$-module of dimension $2m+1$ \cite{DGR}. They identified $A_5$-invariant Virasoro highest-weight vectors with the binary icosahedral invariant ring and showed that $V_{L_2}^{A_5}$ is generated by $\omega$ together with primary vectors of conformal weights $36$, $100$, and $225$.
+
+From the viewpoint of the $c=1$ classification, the central difficulty is that this explicit description does not place $V_{L_2}^{A_5}$ inside the strongly rational category. Characterization arguments require finiteness and semisimplicity; indeed, Dong and Jiang used rationality and $C_2$-cofiniteness as structural input for $V_{L_2}^{A_4}$ and noted they are needed for the remaining cases \cite{DongJiangCharacterizationA4}. While Wu and Zhang proved these properties for the $S_4$ orbifold, the corresponding finiteness statement for $V_{L_2}^{A_5}$ remained unavailable \cite{WuZhang}. Establishing these properties removes a basic obstruction in the icosahedral branch of the $c=1$ program.
+
+This difficulty can be formulated intrinsically. Finite strong generation controls normally ordered products, whereas $C_2$-cofiniteness requires the finite-dimensionality of the commutative Poisson algebra $R(V)=V/C_2(V)$, where $C_2(V)=\Span\{u_{-2}v\mid u,v\in V\}$. Since the first non-Virasoro generator lies in weight $36$, direct search for relations is unwieldy, and solvable-orbifold induction fails as $A_5$ is simple. Thus the general non-solvable orbifold problem and the exceptional $c=1$ classification meet in the question: $\dim_{\C}R(V_{L_2}^{A_5})<\infty$.
+
+Representation-theoretically, Wu and Zhang constructed $37$ pairwise inequivalent irreducible $V_{L_2}^{A_5}$-modules. Their exhaustion argument is made under the standing hypotheses of their Section~3, which include rationality, $C_2$-cofiniteness, and a positivity condition on irreducible-module conformal weights \cite{WuZhang}; their Remark~6.11 explicitly leaves exhaustion open when the required hypotheses are unavailable. The present paper proves the finiteness and rationality assertions but does not verify the remaining twisted-sector exhaustion independently of that positivity hypothesis. We therefore make no unconditional completeness claim for the list of $37$ modules. McRae's theorem will be used only for strong rationality \cite[Corollary~4.23]{McRae}.
+
+Our main result settles this problem, placing $V_{L_2}^{A_5}$ unconditionally among strongly rational $c=1$ VOAs. The icosahedral candidate in the $c=1$ program is no longer conditional on orbifold rationality; what remains is an intrinsic characterization problem. The structural information obtained here, especially the reduction of the $C_2$-Poisson algebra, provides precisely the input required for such a theorem.
+
+The proof has two parts. First, representation-theoretically, the decomposition \eqref{eq:intro-DGR-decomposition} separates an $SL_2$ multiplicity space from a $c=1$ Virasoro module. We prove that a nonzero Clebsch--Gordan projection forces the uniquely determined lowest mode landing in a prescribed Virasoro highest-weight line to be nonzero. This channel-separation principle turns invariant-theoretic multiplication into intrinsic $C_2$-relations. Applying the top Clebsch--Gordan channel yields a triangular reduction. The binary icosahedral invariant ring gives $R(U)=\C[a]\{1,x,y,z\}$ for $U=V_{L_2}^{A_5}$, where $a=[\omega]$ and $x,y,z$ are classes of basic invariant primaries. Two further projections eliminate $z$ and $y$, leaving the two-generator reduction
+\begin{equation}\label{eq:intro-rank-two-reduction}
+R(U)=\C[a]\cdot1+\C[a]\cdot x,\qquad \wt x=36.
+\end{equation}
+Thus the problem reduces to the nilpotency of $a$.
+
+Second, Virasoro-theoretically, since the next invariant primary after weight $36$ occurs at weight $100$, the relations $X_{-3}X, X_{-5}X\in C_2(U)$ receive contributions modulo $C_2(U)$ only from vacuum and self-$L(1,36)$ channels. This gives a $2\times2$ linear system for $a^{38}$ and $a^{20}x$. To prove the determinant is nonzero without large PBW computations, we introduce a Virasoro $C_2$-symbol defined by \begin{equation}\label{eq:intro-symbol}
+\sigma(L(-2))=T,
+\qquad
+\sigma(L(-n))=0\quad(n\ne2),
+\end{equation} extracting the part visible in the $C_2$-quotient. As $L(1,36)$ is degenerate with a singular vector at level $13$, the Benoit--Saint-Aubin formula turns the null-vector equation into a scalar recurrence of width six via \eqref{eq:intro-symbol}.
+
+Since $c=1$ is non-generic, we first construct global first-row forms over $\Lambda=\C[t,t^{-1}]$ and then localize at $t=1$ to $\mathcal R=\Lambda_{(t-1)}$. Highest-vector coefficients are reconstructed over $\mathcal R$ from positive-mode Ward identities. Injectivity on the special fibers $L(1,0)$ and $L(1,36)$ gives local uniqueness, while generic first-row intertwining operators \cite{KoshidaKytola} verify the remaining identities by evaluation of finitely many rational PBW coordinates on a Zariski-dense set. A computer-assisted exact calculation over $\Q$ yields a nonzero determinant, implying $a^{38}=0$, $a^{20}x=0$, and consequently $\dim_{\C}R(U)\le58$. This proves $C_2$-cofiniteness, and McRae's theorem then implies strong rationality.
+
+\begin{thm}\label{thm:main}
+Let $L_2=\Z\alpha$ with $(\alpha,\alpha)=2$, and let $A_5\leq\Aut(V_{L_2})$ be an icosahedral subgroup. Then $V_{L_2}^{A_5}$ is $C_2$-cofinite. Specifically, if $a=[\omega]\in R(V_{L_2}^{A_5})$, then $a^{38}=0$ and $\dim_{\C}R(V_{L_2}^{A_5})\le58$.
+\end{thm}
+
+\begin{cor}\label{cor:strong-rational}
+The vertex operator algebra $V_{L_2}^{A_5}$ is strongly rational.
+\end{cor}
+
+Theorem~\ref{thm:main} closes the finiteness side of the exceptional $A_5$ case, removing the rationality hypothesis and reducing its role in the $c=1$ classification to an intrinsic characterization question.
+
+The paper is organized as follows. Section~\ref{sec:preliminaries} records structural input from rank-one lattice VOAs, binary icosahedral invariant theory, and degenerate $c=1$ Virasoro theory. Section~\ref{sec:channel-separation} establishes channel separation and lowest-mode nonvanishing. Sections~\ref{sec:triangular-reduction}--\ref{sec:eliminate-yz} reduce the $C_2$-Poisson algebra to \eqref{eq:intro-rank-two-reduction}. Section~\ref{sec:symbol-determinant} introduces the Virasoro $C_2$-symbol and determinant criterion. Section~\ref{sec:local-regularization} constructs global first-row forms, localizes them at $t=1$, and proves positive-mode reconstruction there. Section~\ref{sec:BSA-recurrence} derives the scalar Benoit--Saint-Aubin recurrence. Section~\ref{sec:exact-completion} evaluates the determinant, completes the proof, and records consequences. The appendix gives the permanent download link for the exact-verification program.
+
+\section{Preliminaries}
+\label{sec:preliminaries}
+
+\subsection{Zhu's Poisson algebra}
+
+Throughout the paper, all vector spaces are over $\C$. Let $V=(V,Y,\mathbf 1,\omega)$ be a vertex operator algebra. We use the mode convention $Y(u,z)=\sum_{n\in\Z}u_n z^{-n-1}$ for $u\in V$, where $\mathbf 1$ is the vacuum and $\omega$ is the conformal vector. The Virasoro operators are defined by $Y(\omega,z)=\sum_{n\in\Z}L(n)z^{-n-2}$, so that $L(n)=\omega_{n+1}$. For homogeneous $u\in V$, we denote its conformal weight by $\wt u$, and write $\Span_{\C}S$ for the complex linear span of $S$.
+
+We call a vertex operator algebra \emph{strongly rational} if it is simple, of CFT type, self-contragredient, rational, and $C_2$-cofinite. This is the convention used in McRae's orbifold theorem cited below.
+
+Following Zhu \cite{Zhu}, define $C_2(V)=\Span_{\C}\{u_{-2}v\mid u,v\in V\}$. The VOA $V$ is called \emph{$C_2$-cofinite} if $\dim_{\C}V/C_2(V)<\infty$. We set $R(V):=V/C_2(V)$ and denote the image of $u\in V$ in the quotient by $[u]=u+C_2(V)$.
+
+The quotient $R(V)$, known as Zhu's $C_2$-algebra or Poisson algebra, carries a natural commutative associative Poisson structure \cite{Zhu,LiAbelianizing}. Explicitly, the product and bracket are given by $[u]\cdot[v]=[u_{-1}v]$ and $\{[u],[v]\}=[u_0v]$ for $u,v\in V$. Henceforth, $[u][v]$ always denotes the product $[u]\cdot[v]$ in $R(V)$.
+
+Since $C_2(V)$ respects the conformal-weight grading, $R(V)$ inherits a nonnegative grading $R(V)=\bigoplus_{n\ge0}R(V)_n$ with $R(V)_n=(V_n+C_2(V))/C_2(V)$. In particular, if $u$ is homogeneous, then $[u]$ is homogeneous of the same weight whenever nonzero.
+
+We repeatedly use the following consequence of the $L(-1)$-derivative property.
+
+\begin{lem}\label{lem:deepmodes}
+For any $u,v\in V$ and integer $m\ge2$, $u_{-m}v\in C_2(V)$.
+\end{lem}
+
+\begin{proof}
+The $L(-1)$-derivative property $Y(L(-1)u,z)=\frac{d}{dz}Y(u,z)$ implies $(L(-1)u)_n=-n u_{n-1}$. Iterating gives $(L(-1)^{m-2}u)_{-2}=(m-1)! u_{-m}$. The left-hand side lies in $C_2(V)$ by definition, hence so does $u_{-m}v$.
+\end{proof}
+
+Applying Lemma~\ref{lem:deepmodes} to $\omega$ yields $L(-n)u=\omega_{-n+1}u\in C_2(V)$ for $n\ge3$. On the other hand, $L(-2)u=\omega_{-1}u$, so by the product definition in $R(V)$ we have $[L(-2)u]=[\omega]\cdot[u]$. Since the class of the conformal vector appears frequently, we set $a:=[\omega]\in R(V)$, whence $[L(-2)u]=a[u]$.
+
+
+\subsection{The rank-one lattice VOA and the binary icosahedral group}
+\label{subsec:rank-one}
+
+Let $L_2=\Z\alpha$ with $(\alpha,\alpha)=2$ be the positive-definite even root lattice of type $A_1$, and let $V_{L_2}=M(1)\otimes\C\{L_2\}$ be the associated lattice VOA of central charge $1$; see \cite{FLM,DongLattice}. The weight-one subspace $(V_{L_2})_1\cong\mathfrak{sl}_2(\C)$, and the connected automorphism group is $PSL_2(\C)$ \cite{DGR}. We use the $SL_2(\C)$-module structure obtained from the double covering $SL_2(\C)\to PSL_2(\C)$. Only odd-dimensional irreducible $SL_2(\C)$-modules occur, so $-1\in SL_2(\C)$ acts trivially on all multiplicity spaces.
+
+For $c,h\in\C$, let $L(c,h)$ denote the irreducible Virasoro module with central charge $c$ and highest weight $h$, and let $W_n$ denote the $n$-dimensional irreducible $SL_2(\C)$-module. Dong--Griess--Ryba recall the decomposition
+\begin{equation}\label{eq:DGRdecomp}
+V_{L_2}\cong\bigoplus_{m\ge0}W_{2m+1}\otimes L(1,m^2)
+\end{equation}
+as a module for the commuting actions of $SL_2(\C)$ and the Virasoro VOA $L(1,0)$ \cite{DongGriess,DGR}. Here $W_{2m+1}$ is identified with the space of Virasoro highest-weight vectors of weight $m^2$ in the corresponding summand \cite[Section~3]{DGR}. Set $E_m:=W_{2m+1}$ for $m\ge0$. The Clebsch--Gordan decomposition gives
+\begin{equation}\label{eq:CG}
+E_s\otimes E_t\cong\bigoplus_{r=|s-t|}^{s+t}E_r,
+\end{equation}
+each summand with multiplicity one. For $|s-t|\le r\le s+t$, fix a nonzero $SL_2(\C)$-homomorphism $p_{s,t}^{\,r}:E_s\otimes E_t\to E_r$, unique up to scalar. When $r=s+t$, write $\mu_{s,t}:=p_{s,t}^{\,s+t}$ for the Cartan product; under the binary-form realization below, $\mu_{s,t}$ agrees up to scalar with ordinary multiplication of homogeneous binary forms.
+
+Let $G\cong A_5$ be an icosahedral subgroup of $\Aut(V_{L_2})\cong PSL_2(\C)$, and let $I:=\pi^{-1}(G)\subset SL_2(\C)$ be its full inverse image under the covering $\pi$. Then $I\cong 2.A_5\cong SL_2(5)$ is the binary icosahedral group \cite[Section~2]{DGR}. Since $E_m$ has odd dimension, $-1\in I$ acts trivially, so $E_m^I=E_m^G$. Define
+\begin{equation}\label{eq:invariant-primary-space}
+P_m:=E_m^I.
+\end{equation}
+Taking $G$-fixed points in \eqref{eq:DGRdecomp} gives
+\begin{equation}\label{eq:Udecomp}
+U:=V_{L_2}^{A_5}=V_{L_2}^{G}\cong\bigoplus_{m\ge0}P_m\otimes L(1,m^2),
+\end{equation}
+where $P_m$ is identified with Virasoro primary vectors of weight $m^2$ in $U$.
+
+We recall the invariant-theoretic description of these spaces. Let $\mathcal{H}\subset V_{L_2}$ denote the space of Virasoro highest-weight vectors. DGR identify $\mathcal{H}$ with the even-degree part $\C[x_1,x_2]^+$ of the polynomial algebra in two variables, with $W_{2m+1}$ corresponding to homogeneous binary forms of degree $2m$ \cite[before Proposition~3.2]{DGR}. Thus $\bigoplus_{m\ge0}P_m$ is identified with the invariant ring $\C[x_1,x_2]^I$. To distinguish polynomial degree from the index $m$ in \eqref{eq:DGRdecomp}, we use the half-degree grading $\deg_{1/2}f=\tfrac{1}{2}\deg_{\mathrm{poly}}f$ and set $\mathcal{P}:=\bigoplus_{m\ge0}P_m$. As an algebra, $\mathcal{P}$ is equipped with the Cartan product $P_s\otimes P_t\xrightarrow{\mu_{s,t}}P_{s+t}$, corresponding to ordinary polynomial multiplication; this should not be confused with the $(-1)$-product of the VOA.
+
+Classical invariant theory gives
+\begin{equation}\label{eq:icosaring}
+\mathcal{P}\cong\C[A,B,C]/(A^5+B^3+C^2),\qquad \deg A=6,\ \deg B=10,\ \deg C=15.
+\end{equation}
+More precisely, DGR state $\C[x_1,x_2]^I=\C[h_{12},h_{20},h_{30}]$ with relation $h_{12}^5+h_{20}^3+h_{30}^2=0$, subscripts denoting ordinary polynomial degrees \cite[Proposition~3.2(iii)]{DGR}; \eqref{eq:icosaring} is obtained by setting $A=h_{12}$, $B=h_{20}$, $C=h_{30}$ and halving degrees. Choose nonzero invariant primaries $X\in P_6$, $Y\in P_{10}$, $Z\in P_{15}$ corresponding to $h_{12},h_{20},h_{30}$, so that $\wt X=36$, $\wt Y=100$, $\wt Z=225$. DGR prove that $U$ is generated by these together with $\omega$:
+\begin{equation}\label{eq:DGRgenerators}
+U=\langle\omega,X,Y,Z\rangle_{\mathrm{VOA}},
+\end{equation}
+the $A_5$ case of \cite[Proposition~3.4]{DGR}.
+
+We also need one finite-dimensional projection from DGR: in their notation $p_{31}(W_{13}^I\otimes W_{21}^I)\neq0$ \cite[Theorem~2.1(ii)]{DGR}. Since $E_6=W_{13}$, $E_{10}=W_{21}$, $E_{15}=W_{31}$, this becomes
+\begin{equation}\label{eq:DGRp31}
+p_{6,10}^{\,15}(P_6\otimes P_{10})\neq0.
+\end{equation}
+
+Finally, we record the mode-generation statement underlying the channel-separation argument in Section~\ref{sec:channel-separation}. For $s\ge t\ge0$, DGR use a compact-group density lemma \cite[Lemma~3.3]{DGR} and show in the proof of \cite[Proposition~3.4]{DGR} that
+\begin{equation}\label{eq:DGR-mode-span}
+\Span_{\C}\{u_n v\mid u\in E_s\otimes L(1,s^2),\ v\in E_t\otimes L(1,t^2),\ n\in\Z\}
+=\bigoplus_{r=s-t}^{s+t}E_r\otimes L(1,r^2),
+\end{equation}
+and the corresponding invariant-input version:
+\begin{equation}\label{eq:DGR-invariant-mode-span}
+\Span_{\C}\{u_n v\mid u\in P_s\otimes L(1,s^2),\ v\in P_t\otimes L(1,t^2),\ n\in\Z\}
+=\bigoplus_{r=s-t}^{s+t}p_{s,t}^{\,r}(P_s\otimes P_t)\otimes L(1,r^2).
+\end{equation}
+The second equality is not obtained by merely taking fixed points in the first; it is the additional invariant-input statement proved in \cite{DGR}. In particular, whenever $p_{s,t}^{\,r}(P_s\otimes P_t)\neq0$, the $r$-th Virasoro channel is genuinely present. Section~\ref{sec:channel-separation} will strengthen this by identifying the unique mode whose component lies in the highest-weight line of $L(1,r^2)$ and proving its coefficient nonzero.
+
+\subsection{Degenerate Virasoro modules at \texorpdfstring{$c=1$}{c=1}}
+\label{subsec:c1-Virasoro}
+
+Let $\Vir=\bigoplus_{n\in\Z}\C L(n)\oplus\C C$ denote the Virasoro Lie algebra with relations $[L(m),L(n)]=(m-n)L(m+n)+\frac{m^3-m}{12}\delta_{m+n,0}C$ and $[C,L(n)]=0$. For $c,h\in\C$, let $M(c,h)$ denote the Verma module of central charge $c$ and highest weight $h$, with fixed highest-weight vector $v_{c,h}$ satisfying $Cv_{c,h}=cv_{c,h}$, $L(0)v_{c,h}=hv_{c,h}$, and $L(n)v_{c,h}=0$ for $n>0$. The level decomposition is $M(c,h)=\bigoplus_{N\ge0}M(c,h)[N]$, where $M(c,h)[N]=\{w\in M(c,h)\mid L(0)w=(h+N)w\}$; we call $N$ the \emph{level}. A nonzero homogeneous vector $w\in M(c,h)[N]$ with $N>0$ is a \emph{singular vector} if $L(n)w=0$ for all $n>0$. Let $L(c,h)$ denote the irreducible quotient of $M(c,h)$.
+
+At $c=1$, the Verma modules with highest weights $m^2/4$ ($m\in\Z_{\ge0}$) form the distinguished degenerate family relevant here. Following Milas, we repeatedly use the irreducible modules $L(1,m^2/4)$, whose Verma covers have particularly simple embedding structure.
+
+\begin{prop}[Milas]\label{prop:Milas-exact}
+For every $m\in\Z_{\ge0}$, $M(1,m^2/4)$ contains, up to scalar, a unique singular vector at level $m+1$, which generates the maximal proper submodule. Equivalently, there is a short exact sequence
+\[
+0\longrightarrow M\!\left(1,\tfrac{(m+2)^2}{4}\right)\longrightarrow M\!\left(1,\tfrac{m^2}{4}\right)\longrightarrow L\!\left(1,\tfrac{m^2}{4}\right)\longrightarrow 0.
+\]
+\end{prop}
+
+This is \cite[Proposition~2.1]{Milas}; note that $(m+2)^2/4-m^2/4=m+1$ explains the singular vector level. For the module in the $A_5$-orbifold decomposition, take $m=12$. Since $12^2/4=36$ and $14^2/4=49$, Proposition~\ref{prop:Milas-exact} gives
+\begin{equation}\label{eq:M36}
+0\longrightarrow M(1,49)\longrightarrow M(1,36)\longrightarrow L(1,36)\longrightarrow 0,
+\end{equation}
+so the maximal proper submodule of $M(1,36)$ is generated by a singular vector at level $49-36=13$.
+
+We also record the graded-dimension formula for the local deformation argument. Let $p(N)$ denote the partition function with $p(N)=0$ for $N<0$. Since $\dim M(c,h)[N]=p(N)$, the exact sequence above implies
+\begin{equation}\label{eq:c1-level-dim}
+\dim L\!\left(1,\tfrac{m^2}{4}\right)[N]=p(N)-p(N-m-1).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:L136-level-dim}
+\dim L(1,36)[N]=p(N)-p(N-13).
+\end{equation}
+
+Next we recall intertwining-operator multiplicities. For $L(1,0)$-modules $W_1,W_2,W_3$, let $I\binom{W_3}{W_1\;W_2}$ denote the space of intertwining operators of type $\binom{W_3}{W_1\;W_2}$ \cite{FHL}, with fusion coefficient $N_{W_1,W_2}^{W_3}:=\dim_{\C}I\binom{W_3}{W_1\;W_2}$.
+
+\begin{prop}[Milas]\label{prop:Milas-fusion}
+For $m,n,r\in\Z_{\ge0}$,
+\begin{equation}\label{eq:Milas-fusion-general}
+\dim_{\C}I\binom{L(1,r^2/4)}{L(1,m^2/4)\;L(1,n^2/4)}
+=
+\begin{cases}
+1,& r\in\{|m-n|,|m-n|+2,\ldots,m+n\},\\
+0,& \text{otherwise}.
+\end{cases}
+\end{equation}
+\end{prop}
+
+When $mn>0$, the upper bound and vanishing are from \cite[Proposition~3.2]{Milas}, and existence for every allowed $r$ is \cite[Theorem~3.3]{Milas}. The remaining cases are the standard vacuum cases. For irreducible $L(1,0)$-modules, the identity property and skew symmetry give the canonical identifications of the relevant intertwining spaces with module-homomorphism spaces; hence Schur's lemma gives
+\[
+\dim I\binom{L(1,r^2/4)}{L(1,0)\;L(1,n^2/4)}=\delta_{r,n},
+\qquad
+\dim I\binom{L(1,r^2/4)}{L(1,m^2/4)\;L(1,0)}=\delta_{r,m};
+\]
+see \cite{FHL}. These identities include $m=n=0$ and agree exactly with \eqref{eq:Milas-fusion-general}. Thus the nonzero multiplicities follow the $\mathfrak{sl}_2$ Clebsch--Gordan rule, and the fusion ring is isomorphic to $\operatorname{Rep}(\mathfrak{sl}_2)$ \cite[Theorem~3.4]{Milas}. However, \eqref{eq:Milas-fusion-general} concerns only dimensions of intertwining spaces; $L(1,0)$ is not rational, so this does not imply semisimple tensor decompositions for arbitrary modules \cite{Milas}.
+
+For the two channels needed later, set $m=n=12$. The admissible indices are $r=24,22,\ldots,0$; in particular $r=0$ and $r=12$ are both allowed. Hence
+\begin{equation}\label{eq:fusion-vacuum}
+\dim_{\C}I\binom{L(1,0)}{L(1,36)\;L(1,36)}=1,
+\qquad
+\dim_{\C}I\binom{L(1,36)}{L(1,36)\;L(1,36)}=1.
+\end{equation}
+We refer to these as the \emph{vacuum channel} and \emph{self channel}, respectively.
+
+\subsection{A generic first-row deformation}
+\label{subsec:generic-first-row}
+
+We shall later deform the two $c=1$ Virasoro channels in $L(1,36)\times L(1,36)$ to first-row modules of a generic Virasoro VOA. Following Koshida--Kyt\"ol\"a \cite[Section~4.2]{KoshidaKytola}, parametrize the central charge by $\kappa\in\C^\times$:
+\begin{equation}\label{eq:ckappa}
+c(\kappa)=1-\frac{3(\kappa-4)^2}{2\kappa}=13-6\left(\frac{\kappa}{4}+\frac{4}{\kappa}\right).
+\end{equation}
+The first-row Kac weights are $h(\lambda;\kappa)=h_{1,1+\lambda}(\kappa)=\lambda(2(\lambda+2)-\kappa)/(2\kappa)$ for $\lambda\in\Z_{\ge0}$ \cite[(4.9)--(4.10)]{KoshidaKytola}. In the generic regime used in \cite{KoshidaKytola}, namely $\kappa\in(0,\infty)\setminus\Q$, the Verma module $M(c(\kappa),h(\lambda;\kappa))$ has maximal proper submodule isomorphic to $M(c(\kappa),h(\lambda;\kappa)+\lambda+1)$. Accordingly, define the irreducible first-row module
+\begin{equation}\label{eq:Qlambda-generic}
+Q_\lambda(\kappa):=M\bigl(c(\kappa),h(\lambda;\kappa)\bigr)\big/M\bigl(c(\kappa),h(\lambda;\kappa)+\lambda+1\bigr),
+\end{equation}
+where the singular vector generating the denominator occurs at level $\lambda+1$ \cite[Lemma~4.1 and (4.11)]{KoshidaKytola}.
+
+For compatibility with $c=1$, set $\kappa=4t$. Then $c(t)=13-6t-6/t$, and for $\lambda=12$ we obtain
+\begin{equation}\label{eq:Ht}
+H(t):=h(12;4t)=\frac{42}{t}-6,
+\end{equation}
+so that $c(1)=1$ and $H(1)=36$. Note that $t=1$ ($\kappa=4$) is not generic in the sense of \cite{KoshidaKytola}, so their generic results cannot be specialized directly to this point.
+
+Define the selection rule for $\lambda,\mu\in\Z_{\ge0}$ by
+\begin{equation}\label{eq:Sel}
+\operatorname{Sel}(\lambda,\mu):=\{\nu\in\Z_{\ge0}\mid |\lambda-\mu|\le\nu\le\lambda+\mu,\ \lambda+\mu+\nu\equiv0\pmod2\},
+\end{equation}
+the same index set as the $\mathfrak{sl}_2$ Clebsch--Gordan rule \cite[Section~2.1]{KoshidaKytola}. For $\kappa\in(0,\infty)\setminus\Q$, Koshida--Kyt\"ol\"a prove \cite[Corollary~4.16]{KoshidaKytola}
+\begin{equation}\label{eq:generic-first-row-fusion}
+\dim_{\C}I\binom{Q_\nu(\kappa)}{Q_\lambda(\kappa)\;Q_\mu(\kappa)}
+=
+\begin{cases}
+1,& \nu\in\operatorname{Sel}(\lambda,\mu),\\
+0,& \text{otherwise}.
+\end{cases}
+\end{equation}
+In our case $\lambda=\mu=12$, so $\operatorname{Sel}(12,12)=\{0,2,\ldots,24\}$; in particular $0,12\in\operatorname{Sel}(12,12)$. Hence for every $\kappa\in(0,\infty)\setminus\Q$, both intertwining spaces $I\binom{Q_0(\kappa)}{Q_{12}(\kappa)\;Q_{12}(\kappa)}$ and $I\binom{Q_{12}(\kappa)}{Q_{12}(\kappa)\;Q_{12}(\kappa)}$ are one-dimensional. After fixing highest-weight vectors, nonzero elements may be normalized by their initial coefficient \cite[Definition~5.1]{KoshidaKytola}; we call these the generic \emph{vacuum channel} and \emph{self channel}.
+
+Call $t_0$ \emph{admissible generic} if $t_0>0$ and $4t_0\notin\Q$. We use the normalized operators of \cite{KoshidaKytola} only at such parameters, after also excluding the finitely many zeros and poles of the rational functions occurring at the finitely many levels under consideration. Infinitely many admissible generic parameters remain. This is all that the arguments below require: a rational function that vanishes on this infinite set is zero. We do \emph{not} assume a specialization theorem for the generic operators at $t=1$; the extension across $t=1$ is constructed intrinsically over the local ring $\C[t,t^{-1}]_{(t-1)}$ in Section~\ref{sec:local-regularization}.
+
+\subsection{The level-\texorpdfstring{$13$}{13} Benoit--Saint-Aubin operator}
+\label{subsec:BSA}
+
+We record the explicit singular vector in the generic first-row module with $\lambda=12$, due to Benoit--Saint-Aubin \cite{BenoitSaintAubin} in the normalization of \cite[(4.12)]{KoshidaKytola}. Let $\mathfrak{vir}_{-}:=\bigoplus_{n\ge1}\C L(-n)$. An \emph{ordered composition} of $N\in\Z_{>0}$ is a sequence $\mathbf p=(p_1,\ldots,p_k)$ with $p_i\in\Z_{>0}$ and $\sum p_i=N$; write $\mathbf p\models N$. Define prefix and suffix sums $P_j:=\sum_{i=1}^j p_i$ and $Q_j:=\sum_{i=j+1}^k p_i$ for $1\le j\le k-1$, so $P_j+Q_j=N$. Empty products equal $1$.
+
+For general $\lambda\in\Z_{\ge0}$, the Benoit--Saint-Aubin singular operator is
+\begin{equation}\label{eq:BSA-KK-general}
+S_\lambda^{\mathrm{KK}}(\kappa)
+=
+\sum_{\mathbf p\models\lambda+1}
+\left(-\frac4\kappa\right)^{\lambda+1-k}
+\frac{(\lambda!)^2}{\prod_{j=1}^{k-1}P_jQ_j}
+L(-p_1)\cdots L(-p_k).
+\end{equation}
+For $\kappa\in(0,\infty)\setminus\Q$, $S_\lambda^{\mathrm{KK}}(\kappa)v_{c(\kappa),h(\lambda;\kappa)}$ is a singular vector of level $\lambda+1$ generating the maximal proper submodule \cite[Lemma~4.1 and (4.12)]{KoshidaKytola}.
+
+Now take $\lambda=12$, $\kappa=4t$, so the singular vector has level $13$. For later calculations we use a modified normalization:
+\begin{equation}\label{eq:BSA-beta}
+S_{13}(t):=\sum_{\mathbf p\models13}\beta_{\mathbf p}(t)L(-p_1)\cdots L(-p_k),
+\qquad
+\beta_{\mathbf p}(t):=\prod_{j=1}^{k-1}\frac{t}{Q_j(Q_j-13)}.
+\end{equation}
+Since $P_j+Q_j=13$, we have $Q_j-13=-P_j$, whence
+\begin{equation}\label{eq:BSA-beta-rewritten}
+\beta_{\mathbf p}(t)=(-1)^{k-1}t^{k-1}\frac{1}{\prod_{j=1}^{k-1}P_jQ_j}.
+\end{equation}
+Substituting $\lambda=12$, $\kappa=4t$ into \eqref{eq:BSA-KK-general} gives coefficient $(-1)^{13-k}t^{-(13-k)}(12!)^2/\prod P_jQ_j$. Since $(-1)^{13-k}=(-1)^{k-1}$, comparison yields
+\begin{equation}\label{eq:BSA-normalization-comparison}
+S_{12}^{\mathrm{KK}}(4t)=(12!)^2t^{-12}S_{13}(t).
+\end{equation}
+Put $\Lambda:=\C[t,t^{-1}]$. The scalar $(12!)^2t^{-12}$ is independent of $\mathbf p$ and is a unit in $\Lambda$. Thus $S_{12}^{\mathrm{KK}}(4t)$ and $S_{13}(t)$ generate the same left ideal in $U_\Lambda(\mathfrak{vir}_{-})$, hence the same singular submodule and null-vector equation after every base change used below.
+
+For later use, consider the monomial $L(-1)^{13}$. For $\mathbf p=(1^{13})$, we have $Q_j=13-j$ ($1\le j\le12$), so
+\begin{equation}\label{eq:BSA-Lminusone-coefficient}
+\beta_{(1^{13})}(t)=\prod_{j=1}^{12}\frac{t}{(13-j)(-j)}=\frac{t^{12}}{(12!)^2}\in \Lambda^\times,
+\end{equation}
+where signs cancel since $12$ is even. Thus the coefficient of $L(-1)^{13}$ in $S_{13}(t)$ is already a unit of the global ring $\Lambda$. This allows solving the singular-vector relation for $L(-1)^{13}$ in Section~\ref{sec:local-regularization}, first yielding a free PBW basis over $\Lambda$ and then over its localization at $t=1$. Finally, the number of ordered compositions of $13$ is $2^{12}=4096$; we shall evaluate the associated scalar recurrence via dynamic programming rather than expanding all terms individually.
+\section{Channel separation and lowest-mode nonvanishing}
+\label{sec:channel-separation}
+
+We now establish the mechanism connecting the $SL_2(\C)$-representation theory of multiplicity spaces in \eqref{eq:DGRdecomp} with individual vertex-operator modes. For each $m\ge0$, fix a nonzero highest-weight vector $\mathbf v_m\in L(1,m^2)$ with $L(0)\mathbf v_m=m^2\mathbf v_m$ and $L(n)\mathbf v_m=0$ ($n>0$). Under $V_{L_2}\cong\bigoplus_{m\ge0}E_m\otimes L(1,m^2)$, identify the Virasoro highest-weight subspace $E_m\otimes\C\mathbf v_m$ with $E_m$ via $\xi\leftrightarrow\xi\otimes\mathbf v_m$. Let $\Pi_r:V_{L_2}\to E_r\otimes L(1,r^2)$ denote the projection associated with \eqref{eq:DGRdecomp}; since $SL_2(\C)$ and $L(1,0)$ commute, $\Pi_r$ is equivariant for both. Write $Y_r(a,z)$ for the action of $L(1,0)$ on $L(1,r^2)$, so that $Y_{V_{L_2}}(a,z)|_{E_r\otimes L(1,r^2)}=\id_{E_r}\otimes Y_r(a,z)$.
+
+\begin{prop}[Channel separation]\label{prop:channel-separation}
+Let $s,t,r\in\Z_{\ge0}$ with $|s-t|\le r\le s+t$, and fix the nonzero Clebsch--Gordan projection $p_{s,t}^{\,r}:E_s\otimes E_t\to E_r$ from Section~\ref{subsec:rank-one}. There exists a unique nonzero intertwining operator $\mathcal Y_{s,t}^{\,r}\in I\binom{L(1,r^2)}{L(1,s^2)\;L(1,t^2)}$ such that for all $\xi\in E_s$, $\eta\in E_t$, $u\in L(1,s^2)$, $v\in L(1,t^2)$,
+\begin{equation}\label{eq:channel-factorization}
+\Pi_r Y(\xi\otimes u,z)(\eta\otimes v)=p_{s,t}^{\,r}(\xi\otimes\eta)\otimes\mathcal Y_{s,t}^{\,r}(u,z)v.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+\noindent\textbf{Step 1: mode-wise factorization.} Fix $u\in L(1,s^2)$, $v\in L(1,t^2)$, $n\in\Z$, and define $B_n^{u,v}:E_s\otimes E_t\to E_r\otimes L(1,r^2)$ by $B_n^{u,v}(\xi\otimes\eta):=\Pi_r((\xi\otimes u)_n(\eta\otimes v))$. Since $SL_2(\C)$ acts by VOA automorphisms and trivially on Virasoro factors, $B_n^{u,v}$ is $SL_2(\C)$-equivariant. As $\dim\Hom_{SL_2(\C)}(E_s\otimes E_t,E_r)=1$ with basis $p_{s,t}^{\,r}$, there exists a unique $b_n(u,v)\in L(1,r^2)$ such that $B_n^{u,v}(\xi\otimes\eta)=p_{s,t}^{\,r}(\xi\otimes\eta)\otimes b_n(u,v)$. Bilinearity in $u,v$ allows defining $\mathcal Y_{s,t}^{\,r}(u,z)v:=\sum_{n\in\Z}b_n(u,v)z^{-n-1}$; lower truncation ensures well-definedness, and summing over $n$ yields \eqref{eq:channel-factorization}.
+
+\noindent\textbf{Step 2: $L(-1)$-derivative property.} Since $L(-1)(\xi\otimes u)=\xi\otimes L(-1)u$ and $Y(L(-1)a,z)=\frac{d}{dz}Y(a,z)$, applying $\Pi_r$ and using \eqref{eq:channel-factorization} gives $p_{s,t}^{\,r}(\xi\otimes\eta)\otimes\mathcal Y_{s,t}^{\,r}(L(-1)u,z)v=p_{s,t}^{\,r}(\xi\otimes\eta)\otimes\frac{d}{dz}\mathcal Y_{s,t}^{\,r}(u,z)v$. Choosing $\xi,\eta$ with $p_{s,t}^{\,r}(\xi\otimes\eta)\neq0$ yields
+\begin{equation}\label{eq:channel-Lminus1}
+\mathcal Y_{s,t}^{\,r}(L(-1)u,z)=\frac{d}{dz}\mathcal Y_{s,t}^{\,r}(u,z).
+\end{equation}
+
+\noindent\textbf{Step 3: Jacobi identity.} For $a\in L(1,0)$, apply the VOA Jacobi identity to $a$, $\xi\otimes u$, $\eta\otimes v$, then project by $\Pi_r$. Since $Y(a,x)=\id_{E_j}\otimes Y_j(a,x)$ on each summand, every term contains $p_{s,t}^{\,r}(\xi\otimes\eta)$. Cancelling this factor (for suitable $\xi,\eta$) gives precisely the intertwining-operator Jacobi identity for type $\binom{L(1,r^2)}{L(1,s^2)\;L(1,t^2)}$. Together with \eqref{eq:channel-Lminus1} and lower truncation, this proves $\mathcal Y_{s,t}^{\,r}\in I\binom{L(1,r^2)}{L(1,s^2)\;L(1,t^2)}$ \cite{FHL}.
+
+\noindent\textbf{Step 4: nonvanishing.} The DGR mode-span statement recalled in \eqref{eq:DGR-mode-span} is formulated for the ordered range $s\ge t$. If $s<t$, VOA skew-symmetry gives
+\[
+Y(a,z)b=e^{zL(-1)}Y(b,-z)a.
+\]
+The projection $\Pi_r$ commutes with $L(-1)$, and $e^{zL(-1)}$ is invertible as a formal power series. Consequently the $r$-channel vanishes for every pair of inputs of types $(s,t)$ if and only if it vanishes for every pair of the exchanged types $(t,s)$. Thus, for the nonvanishing argument, skew-symmetry reduces the case $s<t$ to the ordered case $t>s$, and we may apply the DGR result in all cases. If $\mathcal Y_{s,t}^{\,r}=0$, then $\Pi_rY(\xi\otimes u,z)(\eta\otimes v)=0$ for all inputs, contradicting \cite[Lemma~3.3 and proof of Proposition~3.4]{DGR}, which guarantees that $E_r\otimes L(1,r^2)$ appears nontrivially in the span of modes when $|s-t|\le r\le s+t$. Uniqueness follows from Step~1 once $p_{s,t}^{\,r}$ is fixed.
+\end{proof}
+
+The next lemma shows that a nonzero Virasoro channel cannot first appear at positive level.
+
+\begin{lem}[Lowest-weight coefficient]\label{lem:lowest-coeff}
+Let $\mathcal Y\in I\binom{L(1,r^2)}{L(1,s^2)\;L(1,t^2)}$ be nonzero. Then
+\begin{equation}\label{eq:lowest-expansion}
+\mathcal Y(\mathbf v_s,z)\mathbf v_t=z^{r^2-s^2-t^2}\left(c\,\mathbf v_r+\sum_{N\ge1}w_Nz^N\right),
+\end{equation}
+where $c\in\C^\times$ and $w_N\in L(1,r^2)[N]$.
+\end{lem}
+
+\begin{proof}
+\noindent\textbf{Step 1: highest-vector matrix coefficient is nonzero.} Suppose $\mathcal Y(\mathbf v_s,z)\mathbf v_t=0$. Since $\mathbf v_s$ is primary, $[L(m),\mathcal Y(\mathbf v_s,z)]=z^m(z\frac{d}{dz}+(m+1)s^2)\mathcal Y(\mathbf v_s,z)$. The subspace $K_t:=\{v\in L(1,t^2)\mid\mathcal Y(\mathbf v_s,z)v=0\}$ is then a Virasoro submodule containing $\mathbf v_t$, so $K_t=L(1,t^2)$ by irreducibility. Now set $K_s:=\{u\in L(1,s^2)\mid\mathcal Y(u,z)v=0\ \forall v\}$. Taking coefficients in the intertwining-operator Jacobi identity with a Virasoro input shows that $u\in K_s$ implies $L(n)u\in K_s$ for every $n\in\Z$; hence $K_s$ is an $L(1,0)$-submodule. Since $K_t=L(1,t^2)$, we have $\mathcal Y(\mathbf v_s,z)v=0$ for every $v$, so $\mathbf v_s\in K_s$. Irreducibility now gives $K_s=L(1,s^2)$. This would imply $\mathcal Y=0$, a contradiction. Thus $\mathcal Y(\mathbf v_s,z)\mathbf v_t\neq0$.
+
+\noindent\textbf{Step 2: form of expansion.} Set $h_s=s^2$, $h_t=t^2$, $h_r=r^2$. The $L(0)$-commutator gives $L(0)\mathcal Y(\mathbf v_s,z)\mathbf v_t=(h_s+h_t+z\frac{d}{dz})\mathcal Y(\mathbf v_s,z)\mathbf v_t$. Since $L(0)$ acts as $h_r+N$ on level $N$, the expansion must be $\mathcal Y(\mathbf v_s,z)\mathbf v_t=z^{h_r-h_s-h_t}\sum_{N\ge0}w_Nz^N$ with $w_N\in L(1,r^2)[N]$. By Step~1, not all $w_N$ vanish.
+
+\noindent\textbf{Step 3: first nonzero coefficient at level zero.} Let $N_0\ge0$ be minimal with $w_{N_0}\neq0$. Applying $L(m)$ ($m>0$) to $\mathbf v_t$ and comparing coefficients of $z^{r^2-s^2-t^2+N}$ yields $L(m)w_N=(r^2-t^2+N+m(s^2-1))w_{N-m}$. Minimality implies $L(m)w_{N_0}=0$ for $m>0$, so $w_{N_0}$ is singular. If $N_0>0$, the submodule generated by $w_{N_0}$ has weights $\ge r^2+N_0>r^2$, contradicting irreducibility of $L(1,r^2)$. Hence $N_0=0$, and $L(1,r^2)[0]=\C\mathbf v_r$ gives $w_0=c\mathbf v_r$ with $c\neq0$.
+\end{proof}
+
+\begin{cor}[Fixed-mode nonvanishing]\label{cor:fixed-mode}
+Let $\xi\in E_s$, $\eta\in E_t$, and regard $\xi\otimes\mathbf v_s$, $\eta\otimes\mathbf v_t$ as Virasoro highest-weight vectors in $V_{L_2}$. Suppose $p_{s,t}^{\,r}(\xi\otimes\eta)\neq0$. Set
+\begin{equation}\label{eq:fixed-mode-index}
+n(s,t;r):=s^2+t^2-r^2-1.
+\end{equation}
+Then $(\xi\otimes\mathbf v_s)_{n(s,t;r)}(\eta\otimes\mathbf v_t)$ has nonzero component in $E_r\otimes\C\mathbf v_r$. Precisely, there exists $c_{s,t}^{\,r}\in\C^\times$ depending only on normalizations of $p_{s,t}^{\,r}$ and $\mathbf v_r$ such that
+\begin{equation}\label{eq:fixed-mode-leading}
+\operatorname{pr}_{E_r\otimes\C\mathbf v_r}\bigl((\xi\otimes\mathbf v_s)_{n(s,t;r)}(\eta\otimes\mathbf v_t)\bigr)=c_{s,t}^{\,r}\,p_{s,t}^{\,r}(\xi\otimes\eta)\otimes\mathbf v_r.
+\end{equation}
+\end{cor}
+
+\begin{proof}
+By Proposition~\ref{prop:channel-separation}, $\Pi_r Y(\xi\otimes\mathbf v_s,z)(\eta\otimes\mathbf v_t)=p_{s,t}^{\,r}(\xi\otimes\eta)\otimes\mathcal Y_{s,t}^{\,r}(\mathbf v_s,z)\mathbf v_t$. Lemma~\ref{lem:lowest-coeff} gives $\mathcal Y_{s,t}^{\,r}(\mathbf v_s,z)\mathbf v_t=z^{r^2-s^2-t^2}(c_{s,t}^{\,r}\mathbf v_r+\sum_{N\ge1}w_Nz^N)$ with $c_{s,t}^{\,r}\neq0$. The mode convention $Y(a,z)=\sum a_nz^{-n-1}$ implies the power $z^{r^2-s^2-t^2}$ corresponds to $n=s^2+t^2-r^2-1$. Extracting this coefficient yields \eqref{eq:fixed-mode-leading}; nonvanishing follows since both $c_{s,t}^{\,r}$ and $p_{s,t}^{\,r}(\xi\otimes\eta)$ are nonzero.
+\end{proof}
+
+\begin{rmk}\label{rem:channel-inputs}
+This section uses only the $SL_2(\C)\times L(1,0)$ decomposition of $V_{L_2}$, multiplicity-one Clebsch--Gordan, irreducibility of Virasoro summands, and the DGR mode-span result; neither $C_2$-cofiniteness nor rationality of $V_{L_2}^{A_5}$ is needed. Corollary~\ref{cor:fixed-mode} strengthens the mode-span existence statement by identifying the unique mode $n=s^2+t^2-r^2-1$ reaching the Virasoro highest-weight line of the $r$-channel and proving its coefficient is nonzero whenever $p_{s,t}^{\,r}(\xi\otimes\eta)\neq0$.
+\end{rmk}
+
+\section{Virasoro descendants and triangular \texorpdfstring{$C_2$}{C2}-reduction}
+\label{sec:triangular-reduction}
+
+We now pass from the channel decomposition of Section~\ref{sec:channel-separation} to relations in the intrinsic $C_2$-Poisson algebra $R(U)=U/C_2(U)$ where $U=V_{L_2}^{A_5}$ and $a=[\omega]\in R(U)$. If $p\in P_r\subset U$ is a Virasoro highest-weight vector ($\wt p=r^2$), a homogeneous descendant $w$ has \emph{level} $N$ if $L(0)w=(r^2+N)w$; equivalently, $w=L(-n_1)\cdots L(-n_\ell)p$ with $N=\sum n_i$.
+
+\begin{lem}[Descendant reduction]\label{lem:descendant}
+Let $p\in U$ be a Virasoro highest-weight vector and $w$ a homogeneous descendant at level $N$. Then $[w]\in\C a^{N/2}[p]$ if $N$ is even, and $[w]=0$ if $N$ is odd. Explicitly, for $N=2k$, $[w]=c_w a^k[p]$ for some $c_w\in\C$.
+\end{lem}
+
+\begin{proof}
+By PBW, it suffices to treat monomials $L(-n_1)\cdots L(-n_\ell)p$ with $n_1\ge\cdots\ge n_\ell\ge1$, $\sum n_i=N$. If $n_1\ge3$, then $L(-n_1)=\omega_{-n_1+1}$ with $-n_1+1\le-2$, so Lemma~\ref{lem:deepmodes} gives $[\omega_{-n_1+1}u]=0$; hence such monomials vanish in $R(U)$. Remaining monomials have $n_i\in\{1,2\}$, taking the form $L(-2)^kL(-1)^jp$ with $N=2k+j$. Since $L(-2)u=\omega_{-1}u$ and $[\omega][u]=[\omega_{-1}u]$, repeated application gives $[L(-2)^kL(-1)^jp]=a^k[L(-1)^jp]$. For $j>0$, set $u=L(-1)^{j-1}p$; then $L(-1)^jp=u_{-2}\mathbf1\in C_2(U)$, so $[L(-1)^jp]=0$. Thus only $L(-2)^kp$ survives, with $N=2k$ and $[L(-2)^kp]=a^k[p]$.
+\end{proof}
+
+\begin{rmk}\label{rem:descendant-intrinsic}
+Lemma~\ref{lem:descendant} is intrinsic to $C_2(U)$; no passage to $V_{L_2}/C_2(V_{L_2})$ is involved. Throughout we work with $U/C_2(U)$, not the image of $U$ in the ambient lattice VOA quotient.
+\end{rmk}
+
+For $s,t\ge0$ and $|s-t|\le r\le s+t$, let $\Pi_r:V_{L_2}\to E_r\otimes L(1,r^2)$ be as above. For $I$-invariant inputs, outputs remain $I$-invariant, so $\Pi_r(U)\subset P_r\otimes L(1,r^2)$.
+
+\begin{prop}[Triangular $C_2$-reduction]\label{prop:triangular}
+Let $0\neq p\in P_s$, $0\neq q\in P_t$ with $s,t>0$, and set $M:=s+t$. There exists $\kappa_{s,t}\in\C^\times$ depending only on normalizations of the Cartan projection and corresponding intertwining operator, and for each $|s-t|\le r<M$ a linear map $\beta_r:P_s\otimes P_t\to P_r$, such that in $R(U)$,
+\begin{equation}\label{eq:triangular-relation}
+\kappa_{s,t}[\mu_{s,t}(p,q)]+\sum_{\substack{|s-t|\le r<M\\ M^2-r^2\in2\Z_{\ge0}}}a^{(M^2-r^2)/2}[\beta_r(p\otimes q)]=0.
+\end{equation}
+The maps $\beta_r$ are not asserted canonical; only existence and linearity are needed.
+\end{prop}
+
+\begin{proof}
+\noindent\textbf{Step 1: mode reaching top channel at level zero.} Since $\wt p=s^2$, $\wt q=t^2$, and $\wt(u_nv)=\wt u+\wt v-n-1$, set $n_0:=-2st-1$. Then $\wt(p_{n_0}q)=s^2+t^2+2st=M^2$. Equivalently, $n_0=s^2+t^2-M^2-1=n(s,t;M)$ from Corollary~\ref{cor:fixed-mode}.
+
+\noindent\textbf{Step 2: this mode lies in $C_2(U)$.} Since $s,t>0$, $2st+1\ge3$, so $n_0\le-3$. Lemma~\ref{lem:deepmodes} with $m=2st+1\ge2$ gives $p_{-2st-1}q\in C_2(U)$, hence $[p_{-2st-1}q]=0$ in $R(U)$.
+
+\noindent\textbf{Step 3: channel decomposition.} By \eqref{eq:DGRdecomp} and the DGR invariant mode-span, $p_{-2st-1}q=\sum_{r=|s-t|}^M w_r(p,q)$ where $w_r(p,q):=\Pi_r(p_{-2st-1}q)\in P_r\otimes L(1,r^2)$. Total weight $M^2$ forces $w_r(p,q)\in P_r\otimes L(1,r^2)[N_r]$ with $N_r:=M^2-r^2$.
+
+\noindent\textbf{Step 4: top channel coefficient nonzero.} For $r=M$, $N_M=0$, so $w_M(p,q)\in P_M\otimes\C\mathbf v_M$. The projection $p_{s,t}^{\,M}=\mu_{s,t}$ is nonzero since $p,q\neq0$ and $\C[x_1,x_2]$ is a domain. Corollary~\ref{cor:fixed-mode} gives $w_M(p,q)=\kappa_{s,t}\mu_{s,t}(p,q)\otimes\mathbf v_M$ with $\kappa_{s,t}\neq0$ independent of $p,q$. Identifying $P_M\otimes\C\mathbf v_M\cong P_M$, the top channel contributes $[w_M(p,q)]=\kappa_{s,t}[\mu_{s,t}(p,q)]$.
+
+\noindent\textbf{Step 5: reduce lower channels modulo $C_2(U)$.} For $|s-t|\le r<M$, $w_r(p,q)$ is a linear combination of descendants at level $N_r=M^2-r^2>0$. Choose a basis $e_1,\ldots,e_d$ of $P_r$; then $w_r(p,q)=\sum e_i\otimes u_i(p,q)$ with $u_i(p,q)\in L(1,r^2)[N_r]$. If $N_r$ is odd, Lemma~\ref{lem:descendant} gives $[w_r(p,q)]=0$. If $N_r=2k$ is even, Lemma~\ref{lem:descendant} implies $[w_r(p,q)]\in a^k\Span\{[e]\mid e\in P_r\}=\operatorname{Im}F_{r,k}$, where
+\[
+F_{r,k}:P_r\longrightarrow R(U),\qquad e\longmapsto a^k[e].
+\]
+The channel projection and the quotient map are linear, so
+\[
+G_r:P_s\otimes P_t\longrightarrow\operatorname{Im}F_{r,k},
+\qquad G_r(p\otimes q):=[w_r(p,q)]
+\]
+is linear. Choose a linear section
+$\sigma_{r,k}:\operatorname{Im}F_{r,k}\to P_r$ of $F_{r,k}$ and define
+$\beta_r:=\sigma_{r,k}\circ G_r$. Then
+$F_{r,k}\circ\beta_r=G_r$, and hence
+$[w_r(p,q)]=a^{(M^2-r^2)/2}[\beta_r(p\otimes q)]$.
+
+\noindent\textbf{Step 6: sum channel relations.} Taking classes in $R(U)$: $0=\sum_{r=|s-t|}^M[w_r(p,q)]$. Substituting top and lower channel expressions yields \eqref{eq:triangular-relation}.
+\end{proof}
+
+\begin{rmk}\label{rem:triangular-genuine}
+``Triangular'' refers to expressing the Cartan product class in primary degree $M=s+t$ entirely via $P_r$ with $r<M$ multiplied by powers of $a=[\omega]$, providing genuine induction on $m$. No $C_2$-cofiniteness or rationality assumption on $U$ is used.
+\end{rmk}
+\section{Finite generation over \texorpdfstring{$\C[a]$}{C[a]}}
+\label{sec:finite-generation}
+
+We now use the binary icosahedral invariant ring to convert the triangular reduction of Proposition~\ref{prop:triangular} into a finite-generation statement for the intrinsic $C_2$-Poisson algebra. Recall from Section~\ref{subsec:rank-one} that $\mathcal P=\bigoplus_{m\ge0}P_m$ is a connected graded commutative algebra under the Cartan product with $P_0=\C\mathbf1$, and with respect to the half-degree grading,
+\begin{equation}\label{eq:P-ring-again}
+\mathcal P\cong\C[A,B,C]/(A^5+B^3+C^2),\qquad \deg A=6,\ \deg B=10,\ \deg C=15.
+\end{equation}
+This is the binary icosahedral invariant-ring description of \cite[Proposition~3.2(iii)]{DGR} after halving ordinary polynomial degrees. Let $\mathcal P_+:=\bigoplus_{m>0}P_m$ be the augmentation ideal; its square satisfies $(\mathcal P_+^2)_m=\sum_{s+t=m,\,s,t>0}\mu_{s,t}(P_s\otimes P_t)$.
+
+\begin{lem}\label{lem:indecomposable-primary}
+The graded space of indecomposables is $\mathcal P_+/\mathcal P_+^2\cong\C\overline A\oplus\C\overline B\oplus\C\overline C$ with $\deg\overline A=6$, $\deg\overline B=10$, $\deg\overline C=15$. Consequently, for every $m>0$ with $m\notin\{6,10,15\}$,
+\begin{equation}\label{eq:Pmproducts}
+P_m=\sum_{\substack{s+t=m\\s,t>0}}\mu_{s,t}(P_s\otimes P_t).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $S=\C[A,B,C]$, $\mathfrak m=(A,B,C)$, $F=A^5+B^3+C^2$. Then $\mathcal P\cong S/(F)$ and $\mathcal P_+$ is the image of $\mathfrak m$. Since each monomial in $F$ has algebraic degree $\ge2$, $F\in\mathfrak m^2$, so $(F)\subset\mathfrak m^2$. Hence $\mathcal P_+/\mathcal P_+^2\cong\mathfrak m/(\mathfrak m^2+(F))=\mathfrak m/\mathfrak m^2=\C\overline A\oplus\C\overline B\oplus\C\overline C$ with degrees $6,10,15$. For $m\notin\{6,10,15\}$, $(\mathcal P_+/\mathcal P_+^2)_m=0$, so $P_m=(\mathcal P_+)_m=(\mathcal P_+^2)_m$, yielding \eqref{eq:Pmproducts}.
+\end{proof}
+
+Choose nonzero invariant primaries $X\in P_6$, $Y\in P_{10}$, $Z\in P_{15}$ corresponding to the basic binary icosahedral invariants; since these components are one-dimensional, $P_6=\C X$, $P_{10}=\C Y$, $P_{15}=\C Z$. In $R(U)$ set $x:=[X]$, $y:=[Y]$, $z:=[Z]$, and recall $a=[\omega]$. Define the $\C[a]$-submodule
+\begin{equation}\label{eq:M4-def}
+\mathcal M:=\C[a]\cdot1+\C[a]\cdot x+\C[a]\cdot y+\C[a]\cdot z\subset R(U).
+\end{equation}
+
+\begin{thm}[Four-generator reduction]\label{thm:rank4}
+The intrinsic $C_2$-Poisson algebra is generated by four elements as a $\C[a]$-module:
+\begin{equation}\label{eq:rank4}
+R(U)=\C[a]\cdot1+\C[a]\cdot x+\C[a]\cdot y+\C[a]\cdot z.
+\end{equation}
+Equivalently, $R(U)=\mathcal M$.
+\end{thm}
+
+\begin{proof}
+The inclusion $\mathcal M\subset R(U)$ is immediate. We prove $R(U)\subset\mathcal M$ in two stages.
+
+\noindent\textbf{Step 1: reduction of all Virasoro primary classes.} We claim $[p]\in\mathcal M$ for every $m\ge0$ and $p\in P_m$, by induction on $m$. For $m=0$, $P_0=\C\mathbf1\subset\mathcal M$. For $m=6,10,15$, $[P_6]\subset\C x$, $[P_{10}]\subset\C y$, $[P_{15}]\subset\C z$. Now let $m>0$, $m\notin\{6,10,15\}$, and assume $[P_j]\subset\mathcal M$ for all $j<m$. By Lemma~\ref{lem:indecomposable-primary}, any $p\in P_m$ is a finite sum $p=\sum_\nu\mu_{s_\nu,t_\nu}(p_\nu,q_\nu)$ with $s_\nu,t_\nu>0$, $s_\nu+t_\nu=m$, $p_\nu\in P_{s_\nu}$, $q_\nu\in P_{t_\nu}$. For each summand, Proposition~\ref{prop:triangular} with $M=m$ gives
+\[
+\kappa_{s,t}[\mu_{s,t}(p',q')]=-\sum_{\substack{|s-t|\le r<m\\m^2-r^2\in2\Z_{\ge0}}}a^{(m^2-r^2)/2}[\beta_r(p'\otimes q')],
+\]
+where $\kappa_{s,t}\neq0$ and $\beta_r(p'\otimes q')\in P_r$ with $r<m$. By induction, $[\beta_r(p'\otimes q')]\in\mathcal M$; since $\mathcal M$ is a $\C[a]$-module, the entire right side lies in $\mathcal M$. Dividing by $\kappa_{s,t}\in\C^\times$ gives $[\mu_{s,t}(p',q')]\in\mathcal M$, hence $[p]\in\mathcal M$.
+
+\noindent\textbf{Step 2: reduction of arbitrary vectors.} By \eqref{eq:Udecomp}, $U\cong\bigoplus_{m\ge0}P_m\otimes L(1,m^2)$. It suffices to consider homogeneous $u\in P_m\otimes L(1,m^2)$ of weight $m^2+N$. Choose a basis $p_1,\ldots,p_d$ of $P_m$; then $u=\sum w_i$ where each $w_i$ is a level-$N$ descendant of $p_i$. By PBW, $w_i$ is a linear combination of $L(-n_1)\cdots L(-n_\ell)p_i$ with $\sum n_j=N$. Lemma~\ref{lem:descendant} gives $[w_i]\in\C a^{N/2}[p_i]$ if $N$ even, and $0$ if $N$ odd. Step~1 implies $[p_i]\in\mathcal M$; stability under $a$ gives $[w_i]\in\mathcal M$, hence $[u]\in\mathcal M$. Every element of $U$ is a finite sum of such vectors, so $R(U)\subset\mathcal M$. Combined with $\mathcal M\subset R(U)$, this proves $R(U)=\mathcal M$.
+\end{proof}
+
+\section{Eliminating the weight-\texorpdfstring{$225$}{225} and weight-\texorpdfstring{$100$}{100} classes}
+\label{sec:eliminate-yz}
+
+We now sharpen the four-generator reduction of Theorem~\ref{thm:rank4}. The two exceptional generators of conformal weights $225$ and $100$ can be eliminated by low-dimensional $SL_2(\C)$ projections. Recall $x=[X]$, $y=[Y]$, $z=[Z]$ where $X\in P_6$, $Y\in P_{10}$, $Z\in P_{15}$ are nonzero invariant Virasoro primaries of weights $36$, $100$, $225$. We repeatedly use that $\mathcal P\cong\C[A,B,C]/(A^5+B^3+C^2)$ with $\deg A=6$, $\deg B=10$, $\deg C=15$.
+
+\begin{lem}\label{lem:small-invariant-degrees}
+The invariant primary spaces in low degrees satisfy $P_r=0$ for $1\le r\le15$, $r\notin\{6,10,12,15\}$, while $P_6=\C X$, $P_{10}=\C Y$, $P_{12}=\C\,\mu_{6,6}(X,X)$, $P_{15}=\C Z$, and $P_0=\C\mathbf1$.
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:icosaring}, $P_r$ is the degree-$r$ component of $\C[A,B,C]/(A^5+B^3+C^2)$. The relation has degree $30$, imposing no constraint below $30$. For $0<r\le15$, monomials $A^iB^jC^k$ have degree $6i+10j+15k=r$; the only positive solutions are $r=6,10,12,15$ corresponding to $A,B,A^2,C$. Thus these spaces are one-dimensional and others vanish. Under the Cartan-product realization, $A^2$ corresponds (up to scalar) to $\mu_{6,6}(X,X)$, giving $P_{12}$.
+\end{proof}
+
+\subsection{The weight-\texorpdfstring{$225$}{225} class}
+
+\begin{prop}\label{prop:z0}
+In the intrinsic $C_2$-Poisson algebra, $z=0$.
+\end{prop}
+
+\begin{proof}
+Dong--Griess--Ryba prove $p_{31}(W_{13}^I\otimes W_{21}^I)\neq0$ \cite[Theorem~2.1(ii)]{DGR}. In our indexing $E_6=W_{13}$, $E_{10}=W_{21}$, $E_{15}=W_{31}$, so $p_{6,10}^{\,15}(P_6\otimes P_{10})\neq0$. Since $P_6=\C X$, $P_{10}=\C Y$ with $X,Y\neq0$, we have $p_{6,10}^{\,15}(X\otimes Y)\neq0$. By Corollary~\ref{cor:fixed-mode}, the mode reaching the $r=15$ highest-weight line has index $n(6,10;15)=6^2+10^2-15^2-1=-90$. Thus the projection of $X_{-90}Y$ onto $P_{15}\otimes\C\mathbf v_{15}$ is nonzero; since $P_{15}=\C Z$, there exists $c_{15}\in\C^\times$ such that the level-zero $r=15$ component is $c_{15}Z$.
+
+The Clebsch--Gordan decomposition gives $E_6\otimes E_{10}\cong\bigoplus_{r=4}^{16}E_r$, so only $4\le r\le16$ occur. The total weight is $\wt(X_{-90}Y)=36+100+90-1=225$. Since $P_r\otimes L(1,r^2)$ has lowest weight $r^2$, we need $r^2\le225$, i.e., $r\le15$; thus $r=16$ cannot contribute. By Lemma~\ref{lem:small-invariant-degrees}, the only nonzero $P_r$ with $4\le r\le15$ are $r=6,10,12,15$. Hence $X_{-90}Y=w_6+w_{10}+w_{12}+w_{15}$ with $w_r\in P_r\otimes L(1,r^2)$ of total weight $225$ and $w_{15}=c_{15}Z$. The levels are $N_6=189$, $N_{10}=125$, $N_{12}=81$, all odd; Lemma~\ref{lem:descendant} gives $[w_6]=[w_{10}]=[w_{12}]=0$. Since $-90\le-2$, Lemma~\ref{lem:deepmodes} implies $X_{-90}Y\in C_2(U)$, so $[X_{-90}Y]=0$. Taking classes yields $0=c_{15}z$, hence $z=0$.
+\end{proof}
+
+\subsection{A transvectant computation}
+
+To eliminate $y$, we show the self-product of the degree-$6$ invariant has nonzero $r=10$ component. Under $E_m\cong\Sym^{2m}(\C^2)$, normalize the degree-$12$ generator as
+\begin{equation}\label{eq:Klein-f}
+f(u,v)=uv(u^{10}+11u^5v^5-v^{10})\in\Sym^{12}(\C^2)\cong E_6.
+\end{equation}
+Define the unnormalized $q$-th transvectant $(F,G)_q=\sum_{j=0}^q(-1)^j\binom qj\frac{\partial^qF}{\partial u^{q-j}\partial v^j}\frac{\partial^qG}{\partial u^j\partial v^{q-j}}$, which realizes the Clebsch--Gordan projection $\Sym^m\otimes\Sym^n\to\Sym^{m+n-2q}$ up to scalar. For $m=n=12$, $q=2$, the target is $\Sym^{20}\cong E_{10}$, representing $p_{6,6}^{\,10}$.
+
+\begin{lem}\label{lem:transvectant-2}
+For $f$ in \eqref{eq:Klein-f}, $(f,f)_2=242(-u^{20}+228u^{15}v^5-494u^{10}v^{10}-228u^5v^{15}-v^{20})\neq0$. Consequently, $p_{6,6}^{\,10}(X\otimes X)\neq0$.
+\end{lem}
+
+\begin{proof}
+Expanding $f=u^{11}v+11u^6v^6-uv^{11}$, compute $f_{uu}=110u^9v+330u^4v^6$, $f_{uv}=11u^{10}+396u^5v^5-11v^{10}$, $f_{vv}=330u^6v^4-110uv^9$. Then $(f,f)_2=2(f_{uu}f_{vv}-f_{uv}^2)=242(-u^{20}+228u^{15}v^5-494u^{10}v^{10}-228u^5v^{15}-v^{20})\neq0$. Since $\dim\Hom_{SL_2(\C)}(E_6\otimes E_6,E_{10})=1$, this transvectant is a nonzero multiple of $p_{6,6}^{\,10}$, proving the claim.
+\end{proof}
+
+\subsection{The weight-\texorpdfstring{$100$}{100} class}
+
+\begin{prop}\label{prop:y-elim}
+There exist $\lambda,\mu\in\C$ such that $y=\lambda a^{50}+\mu a^{32}x$.
+\end{prop}
+
+\begin{proof}
+By Lemma~\ref{lem:transvectant-2}, $p_{6,6}^{\,10}(X\otimes X)\neq0$. Corollary~\ref{cor:fixed-mode} applies to the $r=10$ channel. The mode index is $n(6,6;10)=36+36-100-1=-29$, so the $P_{10}$ highest-weight component of $X_{-29}X$ is nonzero; since $P_{10}=\C Y$, there exists $c_{10}\in\C^\times$ with level-zero component $c_{10}Y$. Total weight is $\wt(X_{-29}X)=100$. Clebsch--Gordan gives $E_6\otimes E_6\cong\bigoplus_{r=0}^{12}E_r$, but $r^2\le100$ forces $r\le10$. By Lemma~\ref{lem:small-invariant-degrees}, only $P_0,P_6,P_{10}$ are nonzero in this range. Thus $X_{-29}X=w_0+w_6+w_{10}$ with $w_{10}=c_{10}Y$. Levels: $N_0=100$ (even), $N_6=64$ (even). Lemma~\ref{lem:descendant} gives $[w_0]=c_0a^{50}$, $[w_6]=c_6a^{32}x$. Since $-29\le-2$, $X_{-29}X\in C_2(U)$, so $0=c_0a^{50}+c_6a^{32}x+c_{10}y$. Solving yields $y=-(c_0/c_{10})a^{50}-(c_6/c_{10})a^{32}x$.
+\end{proof}
+
+\begin{thm}[Two-generator reduction]\label{thm:rank2}
+The intrinsic $C_2$-Poisson algebra is generated by two elements as a $\C[a]$-module:
+\begin{equation}\label{eq:rank2}
+R(U)=\C[a]\cdot1+\C[a]\cdot x.
+\end{equation}
+Moreover, $R(U)_{2N+1}=0$ for all $N\ge0$, and
+\begin{equation}\label{eq:even-R-bound}
+R(U)_{2N}\subseteq
+\begin{cases}
+\C a^N,& 0\le N<18,\\
+\C a^N+\C a^{N-18}x,& N\ge18.
+\end{cases}
+\end{equation}
+In particular, $\dim_\C R(U)_n\le2$ for all $n\ge0$.
+\end{thm}
+
+\begin{proof}
+Theorem~\ref{thm:rank4} gives $R(U)=\C[a]\cdot1+\C[a]\cdot x+\C[a]\cdot y+\C[a]\cdot z$. Propositions~\ref{prop:z0} and \ref{prop:y-elim} give $z=0$ and $y=\lambda a^{50}+\mu a^{32}x\in\C[a]\cdot1+\C[a]\cdot x$, proving \eqref{eq:rank2}. Since $\wt a=2$ and $\wt x=36$, monomials in $\C[a]\cdot1$ have weight $2k$ and those in $\C[a]\cdot x$ have weight $36+2k=2(k+18)$, both even; hence $R(U)_{2N+1}=0$. For weight $2N$, the first summand contributes $\C a^N$; the second requires $36+2k=2N$, i.e., $k=N-18\ge0$, contributing $\C a^{N-18}x$ only when $N\ge18$. This proves \eqref{eq:even-R-bound} and the dimension bound.
+\end{proof}
+
+\begin{rmk}\label{rem:rank2-significance}
+Theorem~\ref{thm:rank2} is the decisive structural reduction for $C_2$-cofiniteness: all invariant Virasoro primary sectors except the vacuum and the weight-$36$ class $x$ are eliminated from the $C_2$-quotient. The remaining problem is controlled entirely by powers of $a=[\omega]$; it remains to prove that sufficiently high powers of $a$ and $a$ acting on $x$ vanish.
+\end{rmk}
+
+\section{The Virasoro \texorpdfstring{$C_2$}{C2}-symbol and the determinant criterion}
+\label{sec:symbol-determinant}
+
+After Theorem~\ref{thm:rank2}, the intrinsic $C_2$-Poisson algebra is $R(U)=\C[a]\cdot1+\C[a]\cdot x$ with $a=[\omega]$, $x=[X]$. It remains to produce relations forcing high powers of $a$ and $a$ acting on $x$ to vanish. This section reduces that problem to the nonvanishing of a single $2\times2$ determinant, whose numerical evaluation follows later.
+
+\subsection{The Virasoro \texorpdfstring{$C_2$}{C2}-symbol}
+
+Let $\mathfrak n_-:=\bigoplus_{n\ge1}\C L(-n)$ be graded by $\deg L(-n)=n$.
+
+\begin{lem}\label{lem:sigma}
+There exists a unique algebra homomorphism
+$\sigma:U(\mathfrak n_-)\to\C[T]$ such that
+$\sigma(L(-2))=T$ and $\sigma(L(-n))=0$ for $n\neq2$, where
+$\deg T=2$. Moreover, if $p\in U$ is Virasoro primary and
+$A\in U(\mathfrak n_-)$, then in $R(U)$,
+\begin{equation}\label{eq:sigma-C2}
+[Ap]=\sigma(A)|_{T=a}\,[p].
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Define $\ell:\mathfrak n_-\to\C[T]$ (abelian target) by $\ell(L(-2))=T$, $\ell(L(-n))=0$ ($n\neq2$). Since $[L(-m),L(-n)]=(n-m)L(-(m+n))$ and $\ell(L(-(m+n)))\neq0$ only when $m+n=2$ (forcing $m=n=1$, whence $n-m=0$), $\ell$ is a Lie homomorphism and extends uniquely to $\sigma:U(\mathfrak n_-)\to\C[T]$.
+
+For \eqref{eq:sigma-C2}, consider PBW monomials $A=L(-n_1)\cdots L(-n_k)$, $n_1\ge\cdots\ge n_k\ge1$. If some $n_i\ge3$, then $n_1\ge3$ and $Ap=\omega_{-n_1+1}u\in C_2(U)$ by Lemma~\ref{lem:deepmodes}; also $\sigma(A)=0$. If only $L(-1),L(-2)$ occur, write $A=L(-2)^rL(-1)^s$. For $s>0$, $L(-1)^sp=u_{-2}\mathbf1\in C_2(U)$ and $\sigma(A)=0$. For $s=0$, $A=L(-2)^r$; repeated use of $[L(-2)u]=a[u]$ gives $[Ap]=a^r[p]$, while $\sigma(A)=T^r$, so $\sigma(A)|_{T=a}[p]=a^r[p]$.
+\end{proof}
+
+\begin{rmk}\label{rem:sigma-level}
+If $A\in U(\mathfrak n_-)$ is homogeneous of level $N$, then $\sigma(A)=0$ for odd $N$, while for $N=2k$, $\sigma(A)\in\C T^k$ (only $L(-2)^k$ survives).
+\end{rmk}
+
+\subsection{The symbol on \texorpdfstring{$L(1,0)$ and $L(1,36)$}{L(1,0) and L(1,36)}}
+
+\begin{lem}\label{lem:module-symbol}
+The assignment $Av_h\mapsto\sigma(A)$ descends to well-defined linear maps $\Sigma_0:L(1,0)\to\C[T]$ and $\Sigma_{36}:L(1,36)\to\C[T]$ with $\Sigma_0(v_0)=1$, $\Sigma_{36}(v_{36})=1$. If $w\in L(1,h)$ is homogeneous of level $N$, then $\Sigma_h(w)=0$ for odd $N$, and $\Sigma_h(w)\in\C T^k$ for $N=2k$.
+\end{lem}
+
+\begin{proof}
+For $h=0$, Proposition~\ref{prop:Milas-exact} ($m=0$) shows $M(1,0)$ has maximal submodule generated by $L(-1)v_0$. Since $\sigma$ is multiplicative and $\sigma(L(-1))=0$, we have $\sigma(AL(-1))=0$ for every $A\in U(\mathfrak n_-)$, so $\sigma$ vanishes on the entire submodule and descends to $\Sigma_0$. For $h=36$, Proposition~\ref{prop:Milas-exact} ($m=12$) shows the maximal submodule is generated by a level-$13$ singular vector $S_{13}(1)v_{36}$. All PBW monomials in $S_{13}(1)$ have odd level $13$, so $\sigma(S_{13}(1))=0$ by Remark~\ref{rem:sigma-level}; multiplicativity then gives $\sigma(AS_{13}(1))=\sigma(A)\sigma(S_{13}(1))=0$ for every $A\in U(\mathfrak n_-)$. Hence $\sigma$ descends to $\Sigma_{36}$. The level statements follow from Remark~\ref{rem:sigma-level}.
+\end{proof}
+
+\subsection{The vacuum and self symbols}
+
+Let $\mathbf v_6$ be the fixed highest-weight vector of $L(1,36)$. Choose nonzero intertwining operators $\mathcal Y_0\in I\binom{L(1,0)}{L(1,36)\;L(1,36)}$ and $\mathcal Y_6\in I\binom{L(1,36)}{L(1,36)\;L(1,36)}$ normalized by
+\begin{align}
+\mathcal Y_0(\mathbf v_6,z)\mathbf v_6&=z^{-72}(v_0+\text{positive-level terms}),\label{eq:Y0-normalization}\\
+\mathcal Y_6(\mathbf v_6,z)\mathbf v_6&=z^{-36}(\mathbf v_6+\text{positive-level terms}).\label{eq:Y6-normalization}
+\end{align}
+
+\begin{defi}\label{def:uv}
+Define scalars $u_n,v_n\in\C$ ($n\ge0$) by
+\begin{align}
+\Sigma_0(\mathcal Y_0(\mathbf v_6,z)\mathbf v_6)&=z^{-72}\sum_{n\ge0}u_n(Tz^2)^n,\quad u_0=1,\label{eq:u-series}\\
+\Sigma_{36}(\mathcal Y_6(\mathbf v_6,z)\mathbf v_6)&=z^{-36}\sum_{n\ge0}v_n(Tz^2)^n,\quad v_0=1.\label{eq:v-series}
+\end{align}
+\end{defi}
+
+\noindent\textit{Justification.} In the vacuum channel, level-$N$ coefficients occur at $z^{-72+N}$; $\Sigma_0$ kills odd $N$, and for $N=2n$ gives $z^{-72}u_n(Tz^2)^n$. Similarly for the self channel with leading power $z^{-36}$. Normalizations give $u_0=v_0=1$.
+
+\subsection{The two VOA coupling constants}
+
+Since $P_0=\C\mathbf1$ and $P_6=\C X$, channel separation and one-dimensional fusion spaces imply scalars $\gamma_0,\gamma_6\in\C$ with
+\begin{align}
+\Pi_0Y(X,z)X&=\gamma_0\mathcal Y_0(\mathbf v_6,z)\mathbf v_6,\label{eq:actual-vacuum-channel}\\
+\Pi_6Y(X,z)X&=\gamma_6 X\otimes\mathcal Y_6(\mathbf v_6,z)\mathbf v_6.\label{eq:actual-self-channel}
+\end{align}
+
+\begin{lem}\label{lem:couplings}
+$\gamma_0\neq0$ and $\gamma_6\neq0$.
+\end{lem}
+
+\begin{proof}
+\noindent\textbf{Vacuum channel.} The projection $p_{6,6}^{\,0}:E_6\otimes E_6\to E_0$ corresponds to $p_1:W_{13}\otimes W_{13}\to W_1$. By \cite[Lemma~3.5]{DGR}, $W_{13}$ carries a nonzero invariant bilinear form nondegenerate on the one-dimensional invariant line $W_{13}^I=P_6=\C X$; thus $p_{6,6}^{\,0}(X\otimes X)\neq0$. Corollary~\ref{cor:fixed-mode} implies the vacuum channel in $Y(X,z)X$ is nonzero, so $\gamma_0\neq0$.
+
+\noindent\textbf{Self channel.} Under $E_6\cong\Sym^{12}(\C^2)$, $X$ corresponds to $f(u,v)=uv(u^{10}+11u^5v^5-v^{10})$. A direct sixth-transvectant calculation gives
+\[
+(f,f)_6=-26345088000\,f\neq0.
+\]
+For completeness, the coefficient of $u^{11}v$ receives contributions only from the two ordered pairs formed by $u^{11}v$ and $11u^6v^6$. At $j=0,1,5,6$ in the defining sum, their respective values are
+\[
+2634508800,\quad -15807052800,\quad -15807052800,\quad 2634508800,
+\]
+whose sum is $-26345088000$. Since $(f,f)_6$ is an invariant binary form of degree $12$ and $P_6=\C f$, this determines the displayed identity. The sixth transvectant realizes $p_{6,6}^{\,6}:E_6\otimes E_6\to E_6$ up to scalar, so $p_{6,6}^{\,6}(X\otimes X)\neq0$. Corollary~\ref{cor:fixed-mode} implies the self channel is nonzero, so $\gamma_6\neq0$.
+\end{proof}
+
+\subsection{The weight-\texorpdfstring{$74$}{74} and weight-\texorpdfstring{$76$}{76} relations}
+
+\begin{lem}\label{lem:74-76-channels}
+At total conformal weights $74$ and $76$, $X\times X$ can have only invariant Virasoro channels $r=0$ and $r=6$.
+\end{lem}
+
+\begin{proof}
+Clebsch--Gordan gives $E_6\otimes E_6=\bigoplus_{r=0}^{12}E_r$. For total weight $W\in\{74,76\}$, we need $r^2\le W<81=9^2$, so $0\le r\le8$. By Lemma~\ref{lem:small-invariant-degrees}, only $P_0$ and $P_6$ are nonzero in this range.
+\end{proof}
+
+\begin{prop}\label{prop:two-symbol-relations}
+In $R(U)$,
+\begin{align}
+0=[X_{-3}X]&=\gamma_0u_{37}a^{37}+\gamma_6v_{19}a^{19}x,\label{eq:X-3}\\
+0=[X_{-5}X]&=\gamma_0u_{38}a^{38}+\gamma_6v_{20}a^{20}x.\label{eq:X-5}
+\end{align}
+\end{prop}
+
+\begin{proof}
+$X_{-3}X$ has weight $74$; only $r=0,6$ contribute. Mode $-3$ corresponds to $z^2$. Vacuum symbol: $-72+2j=2\Rightarrow j=37$, contributing $\gamma_0u_{37}a^{37}$. Self symbol: $-36+2j=2\Rightarrow j=19$, contributing $\gamma_6v_{19}a^{19}x$. Since $-3\le-2$, $X_{-3}X\in C_2(U)$, giving \eqref{eq:X-3}. Similarly, $X_{-5}X$ has weight $76$; mode $-5$ corresponds to $z^4$. Vacuum: $j=38$; self: $j=20$. Deep modes give $[X_{-5}X]=0$, yielding \eqref{eq:X-5}.
+\end{proof}
+
+\subsection{The determinant criterion}
+
+\begin{prop}[Determinant criterion]\label{prop:det-criterion}
+Define $D:=u_{37}v_{20}-u_{38}v_{19}$. If $D\neq0$, then $a^{38}=0$ and $a^{20}x=0$. Consequently, $R(U)=\Span_\C\{1,a,\ldots,a^{37},x,ax,\ldots,a^{19}x\}$ and $\dim_\C R(U)\le58$. Hence $U$ is $C_2$-cofinite.
+\end{prop}
+
+\begin{proof}
+Multiply \eqref{eq:X-3} by $a$: $\gamma_0u_{37}a^{38}+\gamma_6v_{19}a^{20}x=0$. Together with \eqref{eq:X-5}, this forms the system
+\[
+\begin{pmatrix}\gamma_0u_{37}&\gamma_6v_{19}\\\gamma_0u_{38}&\gamma_6v_{20}\end{pmatrix}
+\begin{pmatrix}a^{38}\\a^{20}x\end{pmatrix}=0.
+\]
+The determinant is $\gamma_0\gamma_6D\neq0$ (Lemma~\ref{lem:couplings} and hypothesis), so $a^{38}=0$, $a^{20}x=0$. Theorem~\ref{thm:rank2} gives $R(U)=\C[a]\cdot1+\C[a]\cdot x$; nilpotency implies the stated spanning set of size $38+20=58$, hence $\dim_\C R(U)\le58$, i.e., $C_2$-cofiniteness.
+\end{proof}
+
+\begin{rmk}\label{rem:determinant-reduction}
+Proposition~\ref{prop:det-criterion} isolates the sole remaining analytic-algebraic input: $D=u_{37}v_{20}-u_{38}v_{19}\neq0$. All prior results follow from $SL_2(\C)\times L(1,0)$ decomposition, binary icosahedral invariant theory, and intrinsic $C_2$-reduction. The remainder is purely within degenerate $c=1$ Virasoro theory: compute $u_{37},u_{38},v_{19},v_{20}$ and verify $D\neq0$.
+\end{rmk}
+
+
+\section{Global first-row forms and local positive-mode reconstruction}
+\label{sec:local-regularization}
+
+The generic first-row theory of Section~\ref{subsec:generic-first-row} does not apply directly at $t=1$, $\kappa=4$. We therefore separate the global parameter family, on which generic fibers exist, from its localization at $t=1$. Recall $\Lambda=\C[t,t^{-1}]$ from Section~\ref{subsec:BSA}, and set
+\begin{equation}\label{eq:local-ring}
+\mathcal R:=\Lambda_{(t-1)},\qquad
+\mathcal K:=\operatorname{Frac}(\Lambda)=\C(t).
+\end{equation}
+For every $t_0\in\C^\times$, evaluation $t\mapsto t_0$ defines a ring homomorphism $\Lambda\to\C$. By contrast, $\mathcal R$ is used only near $t=1$: it consists of rational functions regular there, has maximal ideal $(t-1)\mathcal R$, and does not admit evaluation at $t_0\ne1$ in general. Generic fibers below are therefore fibers of $\Lambda$-modules; elements of localized modules are compared with them only by evaluating finitely many rational PBW coordinates away from their poles. Recall that $c(t)=13-6t-6t^{-1}$, $H(t)=42t^{-1}-6$, and all $\beta_{\mathbf p}(t)$ lie in $\Lambda$.
+
+\subsection{Global Verma modules and first-row quotients}
+
+Let $\Vir_\Lambda:=\Lambda\otimes_\C\Vir$ and $\mathfrak n_{-,\Lambda}:=\bigoplus_{n\ge1}\Lambda L(-n)$, and write $U_\Lambda(\mathfrak n_-):=U(\mathfrak n_{-,\Lambda})$. For $h(t)\in\Lambda$, let $M_\Lambda(c(t),h(t))$ be the Verma module generated by $v_{h(t)}$ with the usual highest-weight relations. By PBW it is free over $\Lambda$, with basis $L(-\lambda)v_{h(t)}$ indexed by partitions $\lambda$. Write $v_{12}:=v_{H(t)}$ and $\mathbf1:=v_0$.
+
+\begin{lem}[Global BSA singularity]\label{lem:BSA-local-singular}
+$S_{13}(t)v_{12}\in M_\Lambda(c(t),H(t))$ is a nonzero singular vector of level $13$.
+\end{lem}
+
+\begin{proof}
+All coefficients of $S_{13}(t)$ lie in $\Lambda$. For every admissible generic $t_0$, its image under the genuine base change $\Lambda\to\C$, $t\mapsto t_0$, is, up to the nonzero normalization \eqref{eq:BSA-normalization-comparison}, the first-row BSA singular operator for $\lambda=12$. Thus $L(m)S_{13}(t_0)v_{12}=0$ for $m>0$ \cite[Lemma~4.1 and (4.12)]{KoshidaKytola}. In the PBW expansion
+\[
+L(m)S_{13}(t)v_{12}
+=\sum_{\lambda\vdash13-m}c_{\lambda,m}(t)L(-\lambda)v_{12},
+\qquad c_{\lambda,m}(t)\in\Lambda,
+\]
+each coefficient vanishes at infinitely many admissible generic $t_0$ and hence is zero. Nonvanishing follows from the unit coefficient $t^{12}/(12!)^2\in\Lambda^\times$ of $L(-1)^{13}$.
+\end{proof}
+
+Define the global quotients
+\begin{align}
+Q_{12,\Lambda}&:=M_\Lambda(c(t),H(t))/U_\Lambda(\mathfrak n_-)S_{13}(t)v_{12},\label{eq:Q12A}\\
+Q_{0,\Lambda}&:=M_\Lambda(c(t),0)/U_\Lambda(\mathfrak n_-)L(-1)\mathbf1.\label{eq:Q0A}
+\end{align}
+Their denominators are Virasoro submodules by Lemma~\ref{lem:BSA-local-singular} and the standard level-$1$ vacuum singular vector. For $t_0\in\C^\times$, write
+\[
+Q_{\tau,\Lambda}(t_0):=Q_{\tau,\Lambda}\otimes_{\Lambda,t\mapsto t_0}\C.
+\]
+If $t_0$ is admissible generic, \eqref{eq:BSA-normalization-comparison} gives $Q_{12,\Lambda}(t_0)\cong Q_{12}(4t_0)$, and similarly $Q_{0,\Lambda}(t_0)\cong Q_0(4t_0)$.
+
+\subsection{Global PBW bases and localization}
+
+For a partition $\lambda$, let $m_1(\lambda)$ be the multiplicity of part $1$, and let $p(N)$ be the number of partitions of $N$ ($p(N)=0$ for $N<0$).
+
+\begin{lem}[Freeness]\label{lem:freeness}
+For every $N$, the set
+\[
+\mathcal B_N=\{L(-\lambda)v_{12}\mid\lambda\vdash N,\ m_1(\lambda)\le12\}
+\]
+is a $\Lambda$-basis of $Q_{12,\Lambda}[N]$, of rank $p(N)-p(N-13)$. Likewise
+$\mathcal B_N^{(0)}=\{L(-\lambda)\mathbf1\mid\lambda\vdash N,\ m_1(\lambda)=0\}$
+is a $\Lambda$-basis of $Q_{0,\Lambda}[N]$, of rank $p(N)-p(N-1)$.
+After localization,
+\begin{equation}\label{eq:localized-quotients}
+Q_{\tau,\mathcal R}:=\mathcal R\otimes_\Lambda Q_{\tau,\Lambda}
+\end{equation}
+has the same PBW bases over $\mathcal R$ in every degree.
+\end{lem}
+
+\begin{proof}
+\noindent\textbf{Step 1: spanning over $\Lambda$.} In $S_{13}(t)$, the term indexed by $(1^{13})$ is $c(t)L(-1)^{13}$ with $c(t)=t^{12}/(12!)^2\in\Lambda^\times$; every other PBW monomial has at most $12$ factors $L(-1)$. Thus the quotient relation solves $L(-1)^{13}v_{12}$ as a $\Lambda$-linear combination with fewer $L(-1)$ factors. More precisely, let an ordered PBW monomial contain $r\ge13$ factors $L(-1)$ and write it as $A L(-1)^{13}v_{12}$, where $A$ contains the remaining $r-13$ factors $L(-1)$. After substituting the singular-vector relation, every resulting term contains at most $(r-13)+12=r-1$ factors $L(-1)$. When it is reordered into PBW form, each commutator is of the form $[L(-m),L(-n)]=(n-m)L(-(m+n))$ with $m+n\ge2$, and therefore creates no new $L(-1)$. The number of $L(-1)$ factors thus decreases strictly at every elimination, so the process terminates. It follows that $\mathcal B_N$ spans $Q_{12,\Lambda}[N]$. Its cardinality is $p(N)-p(N-13)$.
+
+\noindent\textbf{Step 2: independence over $\Lambda$.} Suppose that $\mathcal B_N$ satisfies a nontrivial $\Lambda$-linear relation. Choose an admissible generic $t_0$ at which not all of its finitely many Laurent-polynomial coefficients vanish. Base change along $\Lambda\to\C$, $t\mapsto t_0$, gives the genuine generic fiber $Q_{12,\Lambda}(t_0)\cong Q_{12}(4t_0)$. By \cite[Lemma~4.1]{KoshidaKytola}, its level-$N$ dimension is $p(N)-p(N-13)$. The specialized set $\mathcal B_N(t_0)$ spans and has exactly this cardinality, hence is a basis, contradicting the specialized nontrivial relation. Therefore $\mathcal B_N$ is a $\Lambda$-basis.
+
+\noindent\textbf{Step 3: the vacuum quotient.} PBW monomials containing a part $1$ are precisely the vectors $D' L(-1)\mathbf1$ with $D'\in U_\Lambda(\mathfrak n_-)$. Hence the complementary monomials, containing no $L(-1)$, form a $\Lambda$-basis of $Q_{0,\Lambda}$; their number in level $N$ is $p(N)-p(N-1)$.
+
+\noindent\textbf{Step 4: localization.} Localization is flat, so tensoring these bases with $\mathcal R$ gives the asserted bases of $Q_{\tau,\mathcal R}[N]$. Equivalently, localizing \eqref{eq:Q12A}--\eqref{eq:Q0A} gives the usual quotient presentations over $\mathcal R$.
+\end{proof}
+
+For later use, put
+\[
+\Vir_{\mathcal R}:=\mathcal R\otimes_\Lambda\Vir_\Lambda,\qquad
+U_{\mathcal R}(\mathfrak n_-)
+:=\mathcal R\otimes_\Lambda U_\Lambda(\mathfrak n_-),\qquad
+M_{\mathcal R}(c(t),h(t))
+:=\mathcal R\otimes_\Lambda M_\Lambda(c(t),h(t)).
+\]
+Thus \eqref{eq:localized-quotients} is not a new quotient chosen over the
+local ring: it is the localization of the global quotient, and flatness
+identifies it with the corresponding quotient of
+$M_{\mathcal R}(c(t),h(t))$.
+
+\begin{rmk}\label{rem:freeness-purpose}
+Lemma~\ref{lem:freeness} supplies both structures needed below: honest generic fibers over $\Lambda$ and finite free local modules over $\mathcal R$. Only the latter are specialized at $t=1$.
+\end{rmk}
+
+\subsection{The special fiber}
+
+\begin{prop}\label{prop:special-fibers}
+There are natural Virasoro-module isomorphisms \begin{equation}\label{eq:special-Q12}
+Q_{12,\mathcal R}/(t-1)Q_{12,\mathcal R}
+\cong
+L(1,36),
+\end{equation}
+and 
+\begin{equation}\label{eq:special-Q0}
+Q_{0,\mathcal R}/(t-1)Q_{0,\mathcal R}
+\cong
+L(1,0).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+At $t=1$, $c(1)=1$, $H(1)=36$. By Lemma~\ref{lem:BSA-local-singular}, $S_{13}(1)v_{12}$ is a nonzero level-$13$ singular vector in $M(1,36)$. Proposition~\ref{prop:Milas-exact} ($m=12$) states the maximal proper submodule is generated by this unique (up to scalar) singular vector, giving \eqref{eq:special-Q12}. For $m=0$, Proposition~\ref{prop:Milas-exact} gives the exact sequence with maximal submodule generated by $L(-1)\mathbf1$, yielding \eqref{eq:special-Q0}.
+\end{proof}
+
+\subsection{The symbol over the local family}
+
+Define $\sigma_{\mathcal R}:U_{\mathcal R}(\mathfrak n_-)\to\mathcal R[T]$ by $\sigma_{\mathcal R}(L(-2))=T$, $\sigma_{\mathcal R}(L(-n))=0$ ($n\neq2$).
+
+\begin{lem}[Symbol descent]\label{lem:symbol-descent}
+The assignments $Dv_{12}\mapsto\sigma_{\mathcal R}(D)$ and $D\mathbf1\mapsto\sigma_{\mathcal R}(D)$ descend to well-defined $\mathcal R$-linear maps $\Sigma_{12,\mathcal R}:Q_{12,\mathcal R}\to\mathcal R[T]$ and $\Sigma_{0,\mathcal R}:Q_{0,\mathcal R}\to\mathcal R[T]$.
+\end{lem}
+
+\begin{proof}
+$S_{13}(t)$ has odd level $13$; only pure powers of $L(-2)$ have nonzero $\sigma_{\mathcal R}$-image, and these have even level. Thus $\sigma_{\mathcal R}(S_{13}(t))=0$, and multiplicativity gives $\sigma_{\mathcal R}(DS_{13}(t))=0$. For the vacuum, $\sigma_{\mathcal R}(L(-1))=0$ implies $\sigma_{\mathcal R}(DL(-1))=0$. Both assignments descend.
+\end{proof}
+
+\subsection{Positive-mode rigidity}
+
+For $\tau\in\{0,12\}$, set $K_\tau(t)=0$ if $\tau=0$ and $H(t)$ if $\tau=12$; write $Q_{\tau,\mathcal R}$ accordingly. For $N>0$, define $A_N^{(\tau)}(t):Q_{\tau,\mathcal R}[N]\to\bigoplus_{m=1}^N Q_{\tau,\mathcal R}[N-m]$ by $w\mapsto(L(1)w,\ldots,L(N)w)$.
+
+\begin{lem}[Positive-mode rigidity]\label{lem:positive-rigidity}
+For every $N>0$ and $\tau\in\{0,12\}$, the special-fiber map $A_N^{(\tau)}(1)$ is injective.
+\end{lem}
+
+\begin{proof}
+The special fiber is $L(1,0)$ or $L(1,36)$ by Proposition~\ref{prop:special-fibers}. If $w\in\ker A_N^{(\tau)}(1)$, then $L(m)w=0$ for $1\le m\le N$; for $m>N$, $L(m)w=0$ automatically. Thus $w$ is singular. If $w\neq0$, the submodule it generates has weights strictly above the highest weight (since $N>0$), contradicting irreducibility. Hence $w=0$.
+\end{proof}
+
+Let $d_N^{(\tau)}:=\operatorname{rank}_{\mathcal R}Q_{\tau,\mathcal R}[N]$. Choose PBW bases per Lemma~\ref{lem:freeness}. Since $A_N^{(\tau)}(1)$ is injective with domain dimension $d_N^{(\tau)}$, some $d_N^{(\tau)}\times d_N^{(\tau)}$ minor has nonzero determinant at $t=1$. Let $\pi_N^{(\tau)}$ select the corresponding rows and define $B_N^{(\tau)}:=\pi_N^{(\tau)}\circ A_N^{(\tau)}(t)$. Its determinant is a unit in $\mathcal R$, so
+\begin{equation}\label{eq:B-isomorphism}
+B_N^{(\tau)}:Q_{\tau,\mathcal R}[N]\overset{\sim}{\longrightarrow}\mathcal R^{d_N^{(\tau)}}
+\end{equation}
+is an isomorphism.
+
+\subsection{Reconstruction of the highest-vector coefficients}
+
+For $\tau\in\{0,12\}$, seek $\Phi_\tau(z)=z^{K_\tau(t)-2H(t)}\sum_{N\ge0}W_N^{(\tau)}z^N$ with $W_N^{(\tau)}\in Q_{\tau,\mathcal R}[N]$, normalized by $W_0^{(0)}=\mathbf1$, $W_0^{(12)}=v_{12}$.
+
+\begin{lem}\label{lem:positive-Ward}
+If $\mathcal Y(v_H,z)v_H=z^{K-2H}\sum_{N\ge0}W_Nz^N$, then for $m>0$, $N\ge0$,
+\begin{equation}\label{eq:positive-rec}
+L(m)W_N=(N+K-H+m(H-1))W_{N-m},
+\end{equation}
+with $W_j=0$ for $j<0$.
+\end{lem}
+
+\begin{proof}
+Since $v_H$ is primary, $[L(m),\mathcal Y(v_H,z)]=z^m(z\frac{d}{dz}+(m+1)H)\mathcal Y(v_H,z)$. Applying to $v_H$ and extracting the coefficient of $z^{K-2H+N}$ gives \eqref{eq:positive-rec}.
+\end{proof}
+
+Use \eqref{eq:positive-rec} recursively: assuming $W_j^{(\tau)}$ constructed for $j<N$, set $b_{N,m}^{(\tau)}:=(N+K_\tau(t)-H(t)+m(H(t)-1))W_{N-m}^{(\tau)}$ for $1\le m\le N$, let $b_N^{(\tau)}:=(b_{N,1}^{(\tau)},\ldots,b_{N,N}^{(\tau)})$, and define
+\begin{equation}\label{eq:WNdef}
+W_N^{(\tau)}:=(B_N^{(\tau)})^{-1}\pi_N^{(\tau)}b_N^{(\tau)}.
+\end{equation}
+Since $B_N^{(\tau)}$ is an $\mathcal R$-isomorphism, $W_N^{(\tau)}\in Q_{\tau,\mathcal R}[N]$ without poles at $t=1$.
+
+\subsection{Verification of all positive-mode equations}
+
+We first fix the meaning of evaluation away from $t=1$. Using the global
+PBW bases of Lemma~\ref{lem:freeness}, write any
+$w\in Q_{\tau,\mathcal R}[N]$ uniquely as
+\[
+w=\sum_{e\in\mathcal B_N^{(\tau)}}f_e(t)e,
+\qquad f_e(t)\in\mathcal R\subset\mathcal K.
+\]
+If $t_0\in\C^\times$ is not a pole of these finitely many rational
+functions, define its \emph{rational-coordinate evaluation} by
+\begin{equation}\label{eq:rational-coordinate-evaluation}
+w[t_0]:=\sum_e f_e(t_0)e(t_0)\in Q_{\tau,\Lambda}(t_0).
+\end{equation}
+The same notation applies to a homomorphism or matrix between finite
+graded pieces by evaluating its rational PBW matrix entries. This is not
+a base change of the local ring $\mathcal R$ at $t_0$; the genuine
+fiber is the $\Lambda$-fiber $Q_{\tau,\Lambda}(t_0)$. Because the Virasoro action and
+the global PBW reduction are defined over $\Lambda$, rational-coordinate
+evaluation commutes with every operation appearing in the finite Ward
+systems whenever the relevant coordinates are defined.
+
+\begin{prop}[Full positive-mode reconstruction]\label{prop:full-reconstruction}
+For every $\tau\in\{0,12\}$, $N\ge0$, $m>0$, the recursively defined coefficients satisfy \eqref{eq:positive-rec} with $W_j^{(\tau)}=0$ for $j<0$.
+\end{prop}
+
+\begin{proof}
+For $m>N$, both sides vanish. Proceed by induction on $N$; $N=0$ is immediate. Assume the claim for all levels $<N$. Exclude the poles of all rational PBW coordinates through level $N$ and the zeros of the finitely many rational determinants $\det B_j^{(\tau)}[t_0]$, $1\le j\le N$. Only finitely many parameter values are excluded, so infinitely many admissible generic $t_0$ remain. For any such $t_0$, Koshida--Kyt\"ol\"a provides a nonzero intertwining operator in channels $12\times12\to0$ and $12\times12\to12$, normalizable to leading coefficient $W_0^{(\tau)}[t_0]$ \cite[Corollary~4.16 and Definition~5.1]{KoshidaKytola}. Its expansion $\sum\widetilde W_j^{(\tau)}(t_0)z^j$ satisfies all \eqref{eq:positive-rec}. By induction, $W_j^{(\tau)}[t_0]=\widetilde W_j^{(\tau)}(t_0)$ for $j<N$. At level $N$, both solve the evaluated finite system
+\[
+B_N^{(\tau)}[t_0]w
+=\pi_N^{(\tau)}b_N^{(\tau)}[t_0]
+\quad\text{in }Q_{\tau,\Lambda}(t_0)[N].
+\]
+Its matrix is invertible, so uniqueness gives
+$W_N^{(\tau)}[t_0]=\widetilde W_N^{(\tau)}(t_0)$ and hence all positive-mode equations at level $N$. Define
+$\Delta_{N,m}^{(\tau)}:=L(m)W_N^{(\tau)}-(N+K_\tau(t)-H(t)+m(H(t)-1))W_{N-m}^{(\tau)}\in Q_{\tau,\mathcal R}[N-m]$.
+Every rational PBW coordinate of $\Delta_{N,m}^{(\tau)}$ vanishes at infinitely many admissible generic $t_0$ at which it is defined, and is therefore zero. Thus $\Delta_{N,m}^{(\tau)}=0$ over $\mathcal R$.
+\end{proof}
+
+\subsection{Identification with the \texorpdfstring{$c=1$}{c=1} blocks}
+
+\begin{prop}[Special-fiber identification]\label{prop:special-identification}
+For $\tau=0,12$, $W_N^{(\tau)}(1)$ is the level-$N$ coefficient of the normalized intertwining operator in $I\binom{L(1,K_\tau(1))}{L(1,36)\;L(1,36)}$ (vacuum channel for $\tau=0$, self channel for $\tau=12$).
+\end{prop}
+
+\begin{proof}
+Both spaces are one-dimensional by Proposition~\ref{prop:Milas-fusion}; normalize leading coefficients to $\mathbf1$ and $v_{12}$. Let $\widetilde W_N^{(\tau)}$ be the $c=1$ coefficients. Both sequences satisfy \eqref{eq:positive-rec} at $t=1$. Equality at $N=0$ is normalization. Assume equality below $N$; set $\delta_N=W_N^{(\tau)}(1)-\widetilde W_N^{(\tau)}$. Subtracting recurrences and using the induction hypothesis gives $L(m)\delta_N=0$ for $1\le m\le N$ (and automatically for $m>N$). Thus $A_N^{(\tau)}(1)(\delta_N)=0$; Lemma~\ref{lem:positive-rigidity} implies $\delta_N=0$.
+\end{proof}
+
+\subsection{The dense-parameter principle and the null equation}
+
+\begin{lem}[Dense-parameter principle]\label{lem:dense-parameter}
+Let $F_\Lambda$ be a finite free $\Lambda$-module with a fixed basis, put
+$F_{\mathcal R}=\mathcal R\otimes_\Lambda F_\Lambda$, and write
+$w=\sum_i f_i(t)e_i\in F_{\mathcal R}$ with
+$f_i(t)\in\mathcal R\subset\mathcal K$. If, for infinitely many
+admissible $t_0$ at which all $f_i$ are defined, the coordinate
+evaluation $w[t_0]=\sum_i f_i(t_0)e_i(t_0)$ vanishes in the $\Lambda$-fiber
+$F_\Lambda(t_0)$, then $w=0$. The same holds for any fixed formal coefficient
+obtained from finitely many elements of such localized finite free
+modules.
+\end{lem}
+
+\begin{proof}
+The vectors $e_i(t_0)$ form a basis of $F_\Lambda(t_0)$, so
+$w[t_0]=0$ implies $f_i(t_0)=0$ for every $i$. A nonzero rational
+function has only finitely many zeros; hence every $f_i$ is zero.
+\end{proof}
+
+We now formulate explicitly the descendant statement needed below. This avoids presupposing the existence of a complete intertwining operator over $\mathcal R$. On formal series with coefficients in $Q_{\tau,\mathcal R}$ define
+\begin{equation}\label{eq:local-descendant-operator}
+\mathfrak D_m F(z):=L(-m)F(z)+(-1)^m z^{-m}
+\left((m-1)H(t)F(z)+zL(-1)F(z)-z\frac{d}{dz}F(z)\right)
+\end{equation}
+for $m\ge1$. Here powers $z^{\delta(t)+N}$ are formal symbols and
+$z\frac{d}{dz}z^{\delta(t)+N}=(\delta(t)+N)z^{\delta(t)+N}$.
+
+\begin{prop}[Local descendant and null-vector identities]\label{prop:local-descendant-null}
+Let $\mathbf p=(p_1,\ldots,p_k)$ be an ordered composition and put
+\begin{equation}\label{eq:local-descendant-series}
+F_{\mathbf p,\tau}(z):=
+\mathfrak D_{p_1}\cdots\mathfrak D_{p_k}\Phi_\tau(z),
+\end{equation}
+with the rightmost operator acting first. Then every coefficient of
+$F_{\mathbf p,\tau}$ belongs to a finite free homogeneous component of
+$Q_{\tau,\mathcal R}$. For every admissible generic parameter $t_0$ at
+which the relevant finitely many rational PBW coordinates are defined,
+\begin{equation}\label{eq:generic-descendant-identification}
+F_{\mathbf p,\tau}(z)[t_0]
+=\mathcal Y_{\tau,t_0}
+\bigl(L(-p_1)\cdots L(-p_k)v_{12},z\bigr)v_{12}
+\end{equation}
+coefficientwise. Consequently the local BSA null identity
+\begin{equation}\label{eq:local-BSA-null}
+\sum_{\mathbf p\models13}\beta_{\mathbf p}(t)
+F_{\mathbf p,\tau}(z)=0
+\end{equation}
+holds coefficientwise over $\mathcal R$.
+\end{prop}
+
+\begin{proof}
+Formula \eqref{eq:local-descendant-operator} uses only the Virasoro action,
+$L(-1)$, formal differentiation, and multiplication by elements of
+$\mathcal R$. Hence any fixed coefficient of
+$F_{\mathbf p,\tau}$ is an $\mathcal R$-linear combination of finitely
+many vectors $W_j^{(\tau)}$ and lies in one homogeneous component of
+$Q_{\tau,\mathcal R}$, which is finite free by Lemma~\ref{lem:freeness}.
+
+For an actual intertwining operator, put
+$F_u(z):=\mathcal Y(u,z)v_H$. Contour deformation of the Virasoro Ward
+identity gives
+\begin{align*}
+\mathcal Y(L(-m)u,z)v_H
+={}&L(-m)F_u(z)\\
+&+(-1)^m z^{-m}\left((m-1)HF_u(z)+zL(-1)F_u(z)
+-z\frac{d}{dz}F_u(z)\right).
+\end{align*}
+This is also proved independently in Lemma~\ref{lem:descendant-Ward} below.
+Fix $\mathbf p$ and one coefficient. Only finitely many
+$W_j^{(\tau)}$ enter its construction. In the proof of
+Proposition~\ref{prop:full-reconstruction}, after excluding finitely many
+zeros and poles, these coordinate evaluations $W_j^{(\tau)}[t_0]$ agree with the coefficients of
+the normalized generic intertwining operator. Iterating the displayed
+Ward formula proves \eqref{eq:generic-descendant-identification}.
+
+For such $t_0$, the generic intertwining operator factors through
+$Q_{12}(4t_0)$ in its first input. Therefore
+\[
+\mathcal Y_{\tau,t_0}(S_{13}(t_0)v_{12},z)v_{12}=0.
+\]
+Using \eqref{eq:BSA-beta} and
+\eqref{eq:generic-descendant-identification}, every fixed coefficient of
+the left-hand side of \eqref{eq:local-BSA-null} vanishes for infinitely
+many admissible $t_0$. Relative to the global PBW basis, that coefficient
+lies in a localized finite free module, so
+Lemma~\ref{lem:dense-parameter} makes it zero over $\mathcal R$. Since
+the coefficient was arbitrary,
+\eqref{eq:local-BSA-null} follows.
+\end{proof}
+
+\begin{thm}[Local regularization]\label{thm:local-regularization}
+For each $\tau\in\{0,12\}$, there exists a unique sequence $W_N^{(\tau)}\in Q_{\tau,\mathcal R}[N]$ ($N\ge0$) with $W_0^{(0)}=\mathbf1$, $W_0^{(12)}=v_{12}$, satisfying the full positive-mode Ward identities $L(m)W_N^{(\tau)}=(N+K_\tau(t)-H(t)+m(H(t)-1))W_{N-m}^{(\tau)}$ for all $m>0$. These coefficients satisfy:
+\begin{enumerate}
+\item Regularity at $t=1$ and specialization of the local family at its closed point to the actual normalized $c=1$ intertwining-operator coefficients in the vacuum and self channels.
+\item Every descendant coefficient identity from the level-$13$ BSA null relation holds over $\mathcal R$, in the precise sense of Proposition~\ref{prop:local-descendant-null}.
+\item Applying $\Sigma_{0,\mathcal R}$, $\Sigma_{12,\mathcal R}$ to $W_N^{(\tau)}$ yields elements of $\mathcal R[T]$; all scalar $C_2$-symbol coefficients in the next section's recurrence are regular at $t=1$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Existence follows from \eqref{eq:WNdef} since $B_N^{(\tau)}$ is $\mathcal R$-invertible; Proposition~\ref{prop:full-reconstruction} proves Ward identities. Special-fiber identification is Proposition~\ref{prop:special-identification}. The descendant and null-vector assertion is Proposition~\ref{prop:local-descendant-null}. Lemma~\ref{lem:symbol-descent} gives regularity of symbol coefficients. Uniqueness: if $\widehat W_N^{(\tau)}$ is another such sequence, induction and invertibility of $B_N^{(\tau)}$ force $W_N^{(\tau)}=\widehat W_N^{(\tau)}$.
+\end{proof}
+
+\begin{rmk}\label{rem:no-generic-specialization}
+Theorem~\ref{thm:local-regularization} is not obtained by specializing generic intertwining operators to $t=1$. The global $\Lambda$-forms provide genuine generic fibers, while the coefficients themselves are constructed over $\mathcal R$ from an invertible positive-mode system. Comparisons away from $t=1$ use only finite rational-coordinate evaluations as in \eqref{eq:rational-coordinate-evaluation}, never a nonexistent $\mathcal R$-fiber. The value at $t=1$ is identified independently via positive-mode rigidity of the irreducible closed fiber.
+\end{rmk}
+
+\section{The scalar Benoit--Saint-Aubin recurrence}
+\label{sec:BSA-recurrence}
+
+We now apply the local $C_2$-symbol to the highest-vector coefficients constructed in Section~\ref{sec:local-regularization}, converting the level-$13$ Benoit--Saint-Aubin null relation into a finite-width scalar recurrence. For $\tau\in\{0,12\}$, recall $K_\tau(t)=0$ if $\tau=0$ and $H(t)$ if $\tau=12$, with $H(t)=42/t-6$. In a fixed channel, abbreviate $H:=H(t)$, $K:=K_\tau(t)$, $\delta:=K-2H$. Let $\Phi_\tau(z)=z^{K_\tau(t)-2H(t)}\sum_{N\ge0}W_N^{(\tau)}z^N$ be the locally reconstructed series (Theorem~\ref{thm:local-regularization}). Applying $\Sigma_{\tau,\mathcal R}$ ($\Sigma_{0,\mathcal R}$ or $\Sigma_{12,\mathcal R}$), odd-level targets vanish and level-$2n$ targets give symbols proportional to $T^n$, so there exist unique $c_n^{(\tau)}(t)\in\mathcal R$ ($n\ge0$) with
+\begin{equation}\label{eq:Phi-symbol}
+\Phi_\tau(z,T;t):=\Sigma_{\tau,\mathcal R}(\Phi_\tau(z))=z^{\delta_\tau(t)}\sum_{n\ge0}c_n^{(\tau)}(t)(Tz^2)^n,
+\end{equation}
+where $\delta_\tau(t)=K_\tau(t)-2H(t)$ and $c_0^{(\tau)}(t)=1$. Introducing $w:=Tz^2$, we have $\Phi_\tau(z,T;t)=z^{\delta_\tau(t)}\sum_{n\ge0}c_n^{(\tau)}(t)w^n$. By Proposition~\ref{prop:special-identification} and Section~\ref{sec:symbol-determinant},
+\begin{equation}\label{eq:uv-specialization}
+u_n=c_n^{(0)}(1),\qquad v_n=c_n^{(12)}(1).
+\end{equation}
+
+\subsection{The descendant Ward operator}
+
+Let $\mathcal Y$ be an intertwining operator with second source highest-weight $v_H$ (weight $H$) and target highest weight $K$. For $u$ in the first source, set $F_u(z):=\mathcal Y(u,z)v_H$.
+
+\begin{lem}[Descendant Ward identity]\label{lem:descendant-Ward}
+For every integer $m\ge1$,
+\begin{align}
+F_{L(-m)u}(z)&=L(-m)F_u(z)+(-1)^m z^{-m}\bigl((m-1)H F_u(z)+zL(-1)F_u(z)-z\tfrac{d}{dz}F_u(z)\bigr).\label{eq:pre-symbol-Ward}
+\end{align}
+After applying the target $C_2$-symbol, this becomes
+\begin{equation}\label{eq:Dhat}
+\widehat D_m=\delta_{m,2}T+(-1)^m z^{-m}\bigl((m-1)H-z\tfrac{d}{dz}\bigr),\quad m\ge1,
+\end{equation}
+i.e., $\Sigma_{\tau,\mathcal R}(F_{L(-m)u}(z))=\widehat D_m\Sigma_{\tau,\mathcal R}(F_u(z))$.
+\end{lem}
+
+\begin{proof}
+From the Virasoro Ward identity for intertwining operators \cite{FHL}, contour deformation gives
+\[
+F_{L(-m)u}(z)=L(-m)F_u(z)-\Res_{x=0}(x-z)^{-m+1}\mathcal Y(u,z)Y(\omega,x)v_H.
+\]
+Since $v_H$ is highest-weight,
+$Y(\omega,x)v_H=Hx^{-2}v_H+x^{-1}L(-1)v_H+O(x^0)$.
+Expanding
+$(x-z)^{-m+1}=(-1)^{m-1}z^{-m+1}(1+(m-1)x/z+O(x^2))$
+and computing the residue yields
+\[
+(-1)^m\bigl((m-1)Hz^{-m}F_u(z)
++z^{-m+1}\mathcal Y(u,z)L(-1)v_H\bigr).
+\]
+Using $[L(-1),\mathcal Y(u,z)]=\frac{d}{dz}\mathcal Y(u,z)$ gives
+\[
+\mathcal Y(u,z)L(-1)v_H
+=L(-1)F_u(z)-\frac{d}{dz}F_u(z),
+\]
+proving \eqref{eq:pre-symbol-Ward}. Finally,
+$\Sigma_{\tau,\mathcal R}(L(-m)w)
+=\delta_{m,2}T\Sigma_{\tau,\mathcal R}(w)$ and
+$\Sigma_{\tau,\mathcal R}(L(-1)w)=0$, which yields \eqref{eq:Dhat}.
+\end{proof}
+
+The same calculation applies coefficientwise to the local operation
+$\mathfrak D_m$ of \eqref{eq:local-descendant-operator}, because its
+definition is the right-hand side of \eqref{eq:pre-symbol-Ward}. Thus
+\begin{equation}\label{eq:local-Dhat-compatibility}
+\Sigma_{\tau,\mathcal R}(\mathfrak D_mF(z))
+=\widehat D_m\Sigma_{\tau,\mathcal R}(F(z))
+\end{equation}
+for every local formal series $F(z)$ with homogeneous coefficients. This
+is a statement about the explicitly defined local descendant operations
+and does not assume a local intertwining operator.
+
+\begin{rmk}\label{rem:D1}
+For $m=1$, $\widehat D_1=\frac{d}{dz}$, recovering the $L(-1)$-derivative property. For $m=2$, $\widehat D_2=T+z^{-2}(H-z\frac{d}{dz})$. These satisfy $[\widehat D_1,\widehat D_2]=\widehat D_3$, consistent with $[L(-1),L(-2)]=L(-3)$.
+\end{rmk}
+
+\subsection{Removal of the \texorpdfstring{$z$}{z}-powers}
+
+Rewrite \eqref{eq:Dhat} in $w=Tz^2$. If modes already applied have total level $\ell$, a monomial $z^{K-2H}w^n$ carries factor $z^{K-2H-\ell}w^n$.
+
+\begin{lem}\label{lem:Dmell}
+For $m\ge1$, $\ell,n\ge0$,
+\begin{equation}\label{eq:Dhat-factor}
+\widehat D_m(z^{K-2H-\ell}w^n)=z^{K-2H-\ell-m}\mathscr D_{m,\ell}^{(K)}(w^n),
+\end{equation}
+where
+\begin{equation}\label{eq:Dmell}
+\mathscr D_{m,\ell}^{(K)}(w^n)=\delta_{m,2}w^{n+1}+(-1)^m\bigl((m+1)H-K+\ell-2n\bigr)w^n,
+\end{equation}
+extended linearly to $\mathcal R[w]$.
+\end{lem}
+
+\begin{proof}
+Since $w=Tz^2$, $z\frac{d}{dz}(z^{K-2H-\ell}w^n)=(K-2H-\ell+2n)z^{K-2H-\ell}w^n$. The second term of \eqref{eq:Dhat} gives $(-1)^m((m-1)H-(K-2H-\ell+2n))z^{K-2H-\ell-m}w^n=(-1)^m((m+1)H-K+\ell-2n)z^{K-2H-\ell-m}w^n$. For $m=2$, the first term is $Tz^{K-2H-\ell}w^n=z^{K-2H-\ell-2}w^{n+1}$; absent otherwise. Combining gives \eqref{eq:Dhat-factor} and \eqref{eq:Dmell}.
+\end{proof}
+
+\subsection{Ordered compositions and the width-six operator}
+
+For $\mathbf p=(p_1,\ldots,p_k)\models13$, define suffix levels $\ell_j:=p_{j+1}+\cdots+p_k$ ($\ell_k=0$). For $n\ge0$, set
+\begin{equation}\label{eq:Ppn}
+P_{\mathbf p,n}^{(K)}(w):=\mathscr D_{p_1,\ell_1}^{(K)}\mathscr D_{p_2,\ell_2}^{(K)}\cdots\mathscr D_{p_k,0}^{(K)}(w^n),
+\end{equation}
+with rightmost acting first. For $F(w)\in\mathcal R[w]$, write $[w^j]F(w)$ for the coefficient of $w^j$. For $q\ge0$, define
+\begin{equation}\label{eq:Cq}
+C_q^{(K)}(n;t):=\sum_{\mathbf p\models13}\beta_{\mathbf p}(t)[w^{n+q}]P_{\mathbf p,n}^{(K)}(w),
+\end{equation}
+with $H=H(t)$ and $K=K_0(t)=0$ or $K_{12}(t)=H(t)$. Since $H(t),K_\tau(t),\beta_{\mathbf p}(t)\in\mathcal R$, we have $C_q^{(K_\tau)}(n;t)\in\mathcal R$.
+
+\begin{lem}[Width bound]\label{lem:width-bound}
+For every $n\ge0$, $C_q^{(K)}(n;t)=0$ for $q>6$.
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:Dmell}, $\mathscr D_{m,\ell}^{(K)}$ either preserves $w$-degree or increases it by exactly one (only when $m=2$). For $\mathbf p\models13$, the total increase is at most the number of parts equal to $2$, which is at most six since $7\cdot2=14>13$. Thus $\deg_w P_{\mathbf p,n}^{(K)}\le n+6$, so $[w^{n+q}]P_{\mathbf p,n}^{(K)}=0$ for $q>6$.
+\end{proof}
+
+\subsection{The scalar null-vector recurrence}
+
+\begin{prop}[Width-six recurrence]\label{prop:width6}
+For $K=0$ or $K=H(t)$, the coefficients of \eqref{eq:Phi-symbol} satisfy, for every $N\ge1$,
+\begin{equation}\label{eq:width6}
+\sum_{q=0}^{\min(6,N)}C_q^{(K)}(N-q;t)c_{N-q}^{(\tau)}(t)=0.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:solved-recurrence}
+C_0^{(K)}(N;t)c_N^{(\tau)}(t)=-\sum_{q=1}^{\min(6,N)}C_q^{(K)}(N-q;t)c_{N-q}^{(\tau)}(t).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+The local null identity \eqref{eq:local-BSA-null} of
+Proposition~\ref{prop:local-descendant-null}, together with
+\eqref{eq:local-Dhat-compatibility}, gives after applying the target
+symbol
+\begin{equation}\label{eq:null-Dhat}
+0=\sum_{\mathbf p\models13}\beta_{\mathbf p}(t)\widehat D_{p_1}\cdots\widehat D_{p_k}\Phi_\tau(z,T;t).
+\end{equation}
+Substituting $\Phi_\tau=z^{K-2H}\sum_{n\ge0}c_n^{(\tau)}(t)w^n$ and applying Lemma~\ref{lem:Dmell} repeatedly yields $$\widehat D_{p_1}\cdots\widehat D_{p_k}(z^{K-2H}w^n)=z^{K-2H-13}P_{\mathbf p,n}^{(K)}(w).$$ Removing the common $z$-factor gives
+\begin{equation}\label{eq:null-polynomial}
+0=\sum_{n\ge0}c_n^{(\tau)}(t)\sum_{\mathbf p\models13}\beta_{\mathbf p}(t)P_{\mathbf p,n}^{(K)}(w).
+\end{equation}
+Extracting $[w^N]$ and using Lemma~\ref{lem:width-bound} (so $0\le N-n\le6$), set $q=N-n$:
+\[
+\sum_{q=0}^{\min(6,N)}c_{N-q}^{(\tau)}(t)\sum_{\mathbf p\models13}\beta_{\mathbf p}(t)[w^N]P_{\mathbf p,N-q}^{(K)}(w)=\sum_{q=0}^{\min(6,N)}C_q^{(K)}(N-q;t)c_{N-q}^{(\tau)}(t)=0,
+\]
+proving \eqref{eq:width6}. Isolating $q=0$ gives \eqref{eq:solved-recurrence}.
+\end{proof}
+
+\begin{rmk}[The level-zero equation]\label{rem:indicial-equation}
+The $w^0$ coefficient gives $C_0^{(K)}(0;t)c_0^{(\tau)}(t)=0$; since $c_0^{(\tau)}(t)=1$, $C_0^{(K)}(0;t)=0$. This indicial condition holds for both channels; recursion begins at $N=1$.
+\end{rmk}
+
+\subsection{The leading coefficient and resonant levels}
+
+$C_0^{(K)}(N;t)$ admits a finite expression since no $w$-degree increase means selecting the diagonal term at every $\mathscr D_{2,\ell}^{(K)}$.
+
+\begin{lem}\label{lem:C0-explicit}
+For every $N\ge0$,
+\begin{equation}\label{eq:C0-explicit}
+C_0^{(K)}(N;t)=\sum_{\mathbf p=(p_1,\ldots,p_k)\models13}\beta_{\mathbf p}(t)\prod_{j=1}^{k}(-1)^{p_j}\bigl((p_j+1)H(t)-K(t)+\ell_j-2N\bigr),
+\end{equation}
+where $\ell_j=p_{j+1}+\cdots+p_k$.
+\end{lem}
+
+\begin{proof}
+To contribute to $[w^N]P_{\mathbf p,N}^{(K)}(w)$, each $\mathscr D_{p_j,\ell_j}^{(K)}$ must select its degree-preserving term $(-1)^{p_j}((p_j+1)H-K+\ell_j-2N)$. Multiplying and summing with $\beta_{\mathbf p}(t)$ gives \eqref{eq:C0-explicit}.
+\end{proof}
+
+With only $2^{12}=4096$ compositions of $13$, \eqref{eq:C0-explicit} is an exact finite calculation over $\Q(t)$.
+
+\begin{lem}[Resonant levels]\label{lem:resonances}
+For the vacuum channel,
+\begin{equation}\label{eq:vac-res}
+C_0^{(0)}(N;1)=0\iff N\in\{2,8,18,32\},\quad 1\le N\le38.
+\end{equation}
+For the self channel,
+\begin{equation}\label{eq:self-res}
+C_0^{(H)}(N;1)=0\iff N=14,\quad 1\le N\le20.
+\end{equation}
+Every zero is simple in $t$:
+\begin{align}
+\left.\frac{\partial}{\partial t}C_0^{(0)}(2;t)\right|_{t=1}&=\frac{91}{22},&
+\left.\frac{\partial}{\partial t}C_0^{(0)}(8;t)\right|_{t=1}&=\frac{3640}{99},\nonumber\\
+\left.\frac{\partial}{\partial t}C_0^{(0)}(18;t)\right|_{t=1}&=\frac{4641}{11},&
+\left.\frac{\partial}{\partial t}C_0^{(0)}(32;t)\right|_{t=1}&=\frac{100776}{11},\label{eq:vac-derivatives}
+\end{align}
+and
+\begin{equation}\label{eq:self-derivative}
+\left.\frac{\partial}{\partial t}C_0^{(H)}(14;t)\right|_{t=1}=\frac{41990}{11}.
+\end{equation}
+All five derivatives are nonzero.
+\end{lem}
+
+\begin{proof}
+Substitute $H(1)=36$, $K(1)=0$ or $36$ into \eqref{eq:C0-explicit}; $\beta_{\mathbf p}(1)\in\Q$. Exact summation over $4096$ compositions yields the stated zero sets. Differentiating with $H'(1)=-42$ and $K'(1)=0$ ($\tau=0$) or $-42$ ($\tau=12$) gives the rational values in \eqref{eq:vac-derivatives} and \eqref{eq:self-derivative}, all nonzero. Computation is purely rational.
+\end{proof}
+
+For an independently inspectable resonance certificate, interpolation of the exact values of \eqref{eq:C0-explicit} gives the following formulas. Indeed, each summand in \eqref{eq:C0-explicit} is a product of at most $13$ affine-linear factors in $N$, so $C_0^{(K)}(N;1)$ has degree at most $13$ in $N$. Consequently, agreement at any $14$ distinct exact values of $N$ determines each displayed polynomial identity.
+\begin{align}
+C_0^{(0)}(N;1)
+&=\frac{N(N-2)(N-8)(N-18)}{28008121680000}\nonumber\\
+&\quad\times(N-32)(N-50)(N-72)\nonumber\\
+&\quad\times\left(N^6-143N^5+\frac{28743}{4}N^4-\frac{308737}{2}N^3\right.\nonumber\\
+&\hspace{35mm}\left.+\frac{21967231}{16}N^2-\frac{64408383}{16}N+\frac{108056025}{64}\right),
+\label{eq:C0-vac-factorization}\\
+C_0^{(H)}(N;1)
+&=\frac{(N+18)(N+16)(N+10)N}{28008121680000}\nonumber\\
+&\quad\times(N-14)(N-32)(N-54)\nonumber\\
+&\quad\times\left(N^6-35N^5-\frac{3297}{4}N^4+\frac{32651}{2}N^3\right.\nonumber\\
+&\hspace{35mm}\left.+\frac{3856495}{16}N^2-\frac{11787075}{16}N-\frac{516891375}{64}\right).
+\label{eq:C0-self-factorization}
+\end{align}
+Direct substitution shows that the residual sextic factors are nonzero at every integer in the required ranges $1\le N\le38$ and $1\le N\le20$, respectively. Thus \eqref{eq:C0-vac-factorization}--\eqref{eq:C0-self-factorization} provide a compact exact certificate for the resonance lists, independently of the recurrence solver.
+
+\subsection{Removable singularities at resonant levels}
+
+At nonresonant levels, \eqref{eq:solved-recurrence} evaluates directly at $t=1$. At resonant levels, the leading coefficient vanishes; local construction prevents genuine singularities. Define
+\begin{equation}\label{eq:R-N-def}
+R_N^{(\tau)}(t):=\sum_{q=1}^{\min(6,N)}C_q^{(K_\tau)}(N-q;t)c_{N-q}^{(\tau)}(t),
+\end{equation}
+so that $C_0^{(K_\tau)}(N;t)c_N^{(\tau)}(t)=-R_N^{(\tau)}(t)$.
+
+\begin{prop}[Removal of the resonances]\label{prop:removable-resonances}
+Let $N$ be a resonant level from \eqref{eq:vac-res} or \eqref{eq:self-res}. Then $R_N^{(\tau)}(1)=0$, and $-R_N^{(\tau)}(t)/C_0^{(K_\tau)}(N;t)$ has a removable singularity at $t=1$ with regular value $c_N^{(\tau)}(1)$. Since the denominator has a simple zero,
+\begin{equation}\label{eq:resonant-lhopital}
+c_N^{(\tau)}(1)=-\frac{\left.\frac{d}{dt}R_N^{(\tau)}(t)\right|_{t=1}}{\left.\frac{d}{dt}C_0^{(K_\tau)}(N;t)\right|_{t=1}}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Theorem~\ref{thm:local-regularization} gives $c_N^{(\tau)}(t)\in\mathcal R$, so the left side of $C_0^{(K_\tau)}(N;t)c_N^{(\tau)}(t)=-R_N^{(\tau)}(t)$ is in $\mathcal R$. At resonance, $C_0^{(K_\tau)}(N;1)=0$ implies $C_0^{(K_\tau)}(N;t)\in(t-1)\mathcal R$, hence $R_N^{(\tau)}(t)\in(t-1)\mathcal R$ and $R_N^{(\tau)}(1)=0$. The quotient equals $c_N^{(\tau)}(t)\in\mathcal R$ in $\mathcal K$, so the pole is removable. Differentiating at $t=1$ and using $C_0^{(K_\tau)}(N;1)=0$ gives \eqref{eq:resonant-lhopital}; the denominator derivative is nonzero by Lemma~\ref{lem:resonances}.
+\end{proof}
+
+\begin{rmk}\label{rem:resonance-logic}
+Regularity of $c_N^{(\tau)}(t)$ was established independently by positive-mode reconstruction over $\mathcal R$; the recurrence then implies every apparent $0/0$ at resonance is removable. Thus $c=1$ is controlled without direct specialization of generic conformal blocks.
+\end{rmk}
+
+\begin{rmk}\label{rem:exact-recurrence}
+Equations \eqref{eq:Dmell}, \eqref{eq:Cq}, and \eqref{eq:width6} provide a finite algorithm for $u_{37}=c_{37}^{(0)}(1)$, $u_{38}=c_{38}^{(0)}(1)$, $v_{19}=c_{19}^{(12)}(1)$, $v_{20}=c_{20}^{(12)}(1)$ needed in Proposition~\ref{prop:det-criterion}. All operations are exact over $\Q$ using $\varepsilon=t-1$ at resonant levels; no finite-field or numerical approximation is required.
+\end{rmk}
+
+\section{Exact rational evaluation and completion of the proof}
+\label{sec:exact-completion}
+
+We now complete the proof. By Proposition~\ref{prop:det-criterion}, it remains only to verify $D=u_{37}v_{20}-u_{38}v_{19}\neq0$. This is the computer-assisted part of the proof. The scalar recurrence of Section~\ref{sec:BSA-recurrence} reduces the assertion to a finite calculation in exact characteristic zero, implemented by the independently executable file \texttt{bsa\_exact\_verification.py}; its permanent download link is recorded in Appendix~\ref{app:exact-computation}. Throughout this section, set $t=1+\varepsilon$ and perform all calculations in truncated power-series rings over $\Q$; no floating-point approximation or finite-field calculation enters the proof.
+
+\subsection{Exact evaluation of the four symbol coefficients}
+
+Recall $u_n=c_n^{(0)}(1)$ and $v_n=c_n^{(12)}(1)$. The coefficients $c_n^{(\tau)}(t)$ satisfy
+\begin{equation}\label{eq:recurrence-final}
+C_0^{(K_\tau)}(N;t)c_N^{(\tau)}(t)=-\sum_{q=1}^{\min(6,N)}C_q^{(K_\tau)}(N-q;t)c_{N-q}^{(\tau)}(t),
+\end{equation}
+where each $C_q^{(K_\tau)}(n;t)$ is given by \eqref{eq:Cq}. The definitions give $C_q^{(K_\tau)}(n;t)\in\Q(t)$. Starting from $c_0^{(\tau)}=1$, the recurrence and Lemma~\ref{lem:resonances} show inductively, through the terminal levels needed here, that $c_N^{(\tau)}(t)\in\Q(t)$: at each $N\ge1$, the leading coefficient $C_0^{(K_\tau)}(N;t)$ is a nonzero rational function. Independently, Theorem~\ref{thm:local-regularization} gives $c_N^{(\tau)}(t)\in\mathcal R$, so this rational function is regular at $t=1$. Consequently $c_N^{(\tau)}(1+\varepsilon)\in\Q[[\varepsilon]]$, and the entire calculation takes place in that ring.
+
+\begin{lem}[Finite-jet computation]\label{lem:finite-jet}
+Let $N_0<N_1<\cdots<N_r$ be all resonant levels before a prescribed terminal level, each resonance simple. Then the constant terms $c_N^{(\tau)}(1)$ up to that level are determined by \eqref{eq:recurrence-final} using Taylor expansions modulo $\varepsilon^{r+2}$. Each passage through a resonant level loses at most one order of $\varepsilon$-adic precision.
+\end{lem}
+
+\begin{proof}
+First, induction in \eqref{eq:recurrence-final}, beginning with $c_0^{(\tau)}=1$, gives $c_N^{(\tau)}(t)\in\Q(t)$: all $C_q^{(K_\tau)}(n;t)$ lie in $\Q(t)$, and Lemma~\ref{lem:resonances} shows that every relevant $C_0^{(K_\tau)}(N;t)$ is not the zero rational function. Theorem~\ref{thm:local-regularization} independently shows that this rational function belongs to $\mathcal R$ and hence is regular at $t=1$. Therefore $c_N^{(\tau)}(1+\varepsilon)\in\Q[[\varepsilon]]$.
+
+At nonresonant $N$, $C_0^{(K_\tau)}(N;1)\neq0$, so $C_0^{(K_\tau)}(N;1+\varepsilon)$ is a unit in $\Q[[\varepsilon]]$; division preserves precision. At resonant $N$, Lemma~\ref{lem:resonances} gives a simple zero: $C_0^{(K_\tau)}(N;1+\varepsilon)=\varepsilon U_N(\varepsilon)$ with $U_N(0)\neq0$. Since $c_N^{(\tau)}(1+\varepsilon)$ is regular, \eqref{eq:recurrence-final} forces $R_N^{(\tau)}(1+\varepsilon)=\varepsilon V_N(\varepsilon)$. Cancelling $\varepsilon$ gives $c_N^{(\tau)}(1+\varepsilon)=-V_N(\varepsilon)/U_N(\varepsilon)$ with $U_N(0)\neq0$; one factor $\varepsilon$ is lost. Induction on the number of resonances proves the claim.
+\end{proof}
+
+For the vacuum channel, resonant levels below $38$ are $2,8,18,32$ (four cancellations); computation modulo $\varepsilon^6$ suffices. For the self channel, only $N=14$ is resonant below $20$; modulo $\varepsilon^3$ suffices. The calculation is finite and exact, involving only rational arithmetic, inversion of units in $\Q[[\varepsilon]]$, and cancellation of explicit $\varepsilon$ factors.
+
+Low-order checks:
+\begin{equation}\label{eq:lowchecks}
+u_1=72,\qquad u_2=\frac{1448}{3},\qquad v_1=\frac{6516}{20449}.
+\end{equation}
+The value $u_1=72$ agrees with the universal vacuum-channel coefficient $2h/c$ for $h=36$, $c=1$.
+
+Iterating \eqref{eq:recurrence-final} yields the following exact reduced fractions:
+\begin{center}
+\resizebox{0.96\textwidth}{!}{$
+u_{37}=\dfrac{151263443583192657816671715030186994700903477084314677248}{2882600776450368744635282416475520501925952726159180517626585800175145677947998046875}.
+$}
+\end{center}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{$
+u_{38}=\dfrac{416407995333748762833621605276412963013510875028372514816}{319415226836912459855546374004819475777410969680246474797166719345807542282061767578125}.
+$}
+\end{center}
+\begin{center}
+\resizebox{0.92\textwidth}{!}{$
+v_{19}=\dfrac{3681867191643718569047819232838269056}{778381304340824441834206161488913991594789560118793865234375}.
+$}
+\end{center}
+\begin{center}
+\resizebox{0.92\textwidth}{!}{$
+v_{20}=\dfrac{604984096354415173700324126916891008}{4539519766915688144777090333803346398980812714612805822046875}.
+$}
+\end{center}
+These are entirely determined by \eqref{eq:Dmell}, \eqref{eq:Cq}, and \eqref{eq:recurrence-final}; Appendix~\ref{app:exact-computation} gives the download link for an exact rational implementation.
+
+\begin{prop}[Computer-assisted exact determinant verification]\label{prop:exactD}
+The determinant in Proposition~\ref{prop:det-criterion} is nonzero. Precisely,
+\begin{equation}\label{eq:exactD}
+\resizebox{0.98\textwidth}{!}{$
+D=u_{37}v_{20}-u_{38}v_{19}=\dfrac{16135324094778900831378704137779176869876953125000000000000000000}{19515012831345836592129306577900341712659600405172507924685763411145479750629588782589268504523397502912150424738336023}>0.
+$}
+\end{equation}
+Its numerator and denominator have the following exact prime factorizations:
+\begin{align*}
+\operatorname{num}(D)
+&=2^{18}5^{27}\cdot2239\cdot53479\cdot297269173\cdot1275865699\cdot181909527549271,\\
+\operatorname{den}(D)
+&=3^{34}7^{13}11^{14}13^{14}17^9 19^7 23^5 29^4 31^3 37^3
+\cdot41\cdot43^2\cdot47^2\cdot53\cdot59\cdot61\cdot67\cdot71\cdot73.
+\end{align*}
+In particular, $D\approx8.26816\times10^{-55}$; the factorization and scale give compact checks on its sign and normalization.
+\end{prop}
+
+\begin{proof}
+The program linked in Appendix~\ref{app:exact-computation} evaluates the $4096$ BSA compositions by dynamic programming using only \texttt{fractions.Fraction}. Each coefficient is obtained from the finite exact recurrence. At nonresonant levels the leading coefficient is a unit in $\Q[[\varepsilon]]$; at resonant levels the zero is simple and the numerator is divisible by $\varepsilon$ (Theorem~\ref{thm:local-regularization}), so one $\varepsilon$ is cancelled before continuing. The program asserts the five resonance sets and derivatives, the four displayed reduced fractions, and the reduced value of $D$. It also compares the dynamic-programming BSA sum with direct enumeration of all ordered compositions at the small test levels $n=0,1$. This comparison is an audit check on the implementation, not a second complete proof of the determinant calculation. All assertions pass, giving \eqref{eq:exactD}. Since its numerator and denominator are positive integers, $D>0$.
+\end{proof}
+
+\subsection{Completion of the \texorpdfstring{$C_2$}{C2}-cofiniteness proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:exactD} gives $D\neq0$, satisfying the hypothesis of Proposition~\ref{prop:det-criterion}. That proposition yields $a^{38}=0$ and $a^{20}x=0$. Theorem~\ref{thm:rank2} gives $R(U)=\C[a]\cdot1+\C[a]\cdot x$; the nilpotency relations imply $\C[a]\cdot1=\Span_\C\{1,a,\ldots,a^{37}\}$ and $\C[a]\cdot x=\Span_\C\{x,ax,\ldots,a^{19}x\}$. Hence
+\[
+R(U)=\Span_\C\{1,a,\ldots,a^{37},x,ax,\ldots,a^{19}x\},
+\]
+a spanning set of $38+20=58$ vectors, so $\dim_\C R(U)\le58$. Since $R(U)=U/C_2(U)$, $U=V_{L_2}^{A_5}$ is $C_2$-cofinite, proving Theorem~\ref{thm:main}.
+\end{proof}
+
+\subsection{Strong rationality}
+
+\begin{proof}[Proof of Corollary~\ref{cor:strong-rational}]
+The lattice $L_2=\Z\alpha$ with $(\alpha,\alpha)=2$ is positive definite and even; $V_{L_2}$ is strongly rational (regular, hence rational and $C_2$-cofinite) \cite{DLMRegularity,ABD}. The finite group $A_5\le\Aut(V_{L_2})$ has fixed-point algebra $V_{L_2}^{A_5}$, which is $C_2$-cofinite by Theorem~\ref{thm:main}. McRae \cite[Corollary~4.23]{McRae} proves that if $V$ is strongly rational, $G$ is finite, and $V^G$ is $C_2$-cofinite, then $V^G$ is strongly rational. Applying this with $V=V_{L_2}$, $G=A_5$ gives that $V_{L_2}^{A_5}$ is strongly rational, proving Corollary~\ref{cor:strong-rational}.
+\end{proof}
+
+\subsection{Remark on the known irreducible modules}
+
+Wu and Zhang construct $37$ pairwise inequivalent irreducible $V_{L_2}^{A_5}$-modules \cite[Section~6]{WuZhang}. Theorem~\ref{thm:main} and Corollary~\ref{cor:strong-rational} establish the previously missing $C_2$-cofiniteness and rationality of the orbifold. Nevertheless, their Section~3 also imposes a positivity condition on conformal weights, and the present paper does not provide a class-by-class audit showing that all irreducible twisted $V_{L_2}$-modules and all their $V_{L_2}^{A_5}$-composition factors are exhausted independently of that condition. Accordingly, we record the $37$ modules as known pairwise inequivalent irreducible modules but do not claim here that the list is complete; compare \cite[Theorem~6.9 and Remark~6.11]{WuZhang}.
+
+\subsection{Concluding remark on the \texorpdfstring{$c=1$}{c=1} classification problem}
+
+The significance of Theorem~\ref{thm:main} extends beyond module classification. The orbifold $V_{L_2}^{A_5}$ is the icosahedral exceptional object in the $c=1$ rational VOA classification program. The preceding results remove the finiteness and semisimplicity obstruction: the algebra is unconditionally strongly rational. Completing a hypothesis-independent audit of the explicit irreducible-module list, as well as intrinsic characterization of $V_{L_2}^{A_5}$, remains separate work.
+
+\section*{Acknowledgments}
+
+We gratefully acknowledge the use of OpenAI's GPT5.6 Sol model as a research assistance tool in the preparation of this manuscript. The model was employed to support literature exploration, conceptual brainstorming, and language polishing, which contributed to improving the clarity and efficiency of our work.
+
+\appendix
+\section{Exact-verification program}
+\label{app:exact-computation}
+
+The independently executable exact-verification program is archived with the following metadata:
+\begin{center}
+  \url{https://xudashun123.github.io/data/bsa_exact_verification.py}
+\end{center}
+\noindent
+The SHA-256 digest of this file is
+\[
+\texttt{29E1DD7741F0BCCF8FB8C5C6942EEE31EFE7FA05330B683AAA95D5FE2ED53958}.\]
+To run the program, execute \texttt{python bsa\_exact\_verification.py} from a terminal.
+A successful run exits with code $0$ and prints \texttt{all exact checks passed.}
+The program depends only on the Python standard library and uses exact arithmetic via \texttt{fractions.Fraction}.
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ABD}
+T.~Abe, G.~Buhl and C.~Dong,
+\emph{Rationality, regularity, and $C_2$-cofiniteness},
+Trans. Amer. Math. Soc. 356 (2004), no.~8, 3391--3402.
+
+\bibitem{BenoitSaintAubin}
+L.~Benoit and Y.~Saint-Aubin,
+\emph{Degenerate conformal field theories and explicit expressions for some null vectors},
+Phys. Lett. B 215 (1988), no.~3, 517--522.
+
+\bibitem{CarnahanMiyamoto}
+S.~Carnahan and M.~Miyamoto,
+\emph{Regularity of fixed-point vertex operator subalgebras},
+arXiv:1603.05645 [math.QA], 17 March 2016.
+
+\bibitem{DongLattice}
+C.~Dong,
+\emph{Vertex algebras associated with even lattices},
+J. Algebra 161 (1993), no.~1, 245--265.
+
+\bibitem{DongGriess}
+C.~Dong and R.L.~Griess Jr.,
+\emph{Rank one lattice type vertex operator algebras and their automorphism groups},
+J. Algebra 208 (1998), no.~1, 262--275.
+
+\bibitem{DGR}
+C.~Dong, R.L.~Griess Jr. and A.~Ryba,
+\emph{Rank one lattice type vertex operator algebras and their automorphism groups, II: E-series},
+J. Algebra 217 (1999), no.~2, 701--710.
+
+\bibitem{DongJiangCharacterizationA4}
+C.~Dong and C.~Jiang,
+\emph{A characterization of the vertex operator algebra $V_{L_2}^{A_4}$},
+in: W.~Kohnen and R.~Weissauer (Eds.), \emph{Conformal Field Theory, Automorphic Forms and Related Topics},
+Contributions in Mathematical and Computational Sciences, vol.~8,
+Springer, Berlin, Heidelberg, 2014, pp.~55--74.
+
+\bibitem{DLMRegularity}
+C.~Dong, H.~Li and G.~Mason,
+\emph{Regularity of rational vertex operator algebras},
+Adv. Math. 132 (1997), no.~1, 148--166.
+
+\bibitem{FHL}
+I.B.~Frenkel, Y.-Z.~Huang and J.~Lepowsky,
+\emph{On axiomatic approaches to vertex operator algebras and modules},
+Mem. Amer. Math. Soc. 104 (1993), no.~494.
+
+\bibitem{FLM}
+I.B.~Frenkel, J.~Lepowsky and A.~Meurman,
+\emph{Vertex Operator Algebras and the Monster},
+Pure and Applied Mathematics, vol.~134,
+Academic Press, Boston, 1988.
+
+\bibitem{Ginsparg}
+P.~Ginsparg,
+\emph{Applied conformal field theory},
+in: E.~Br\'ezin and J.~Zinn-Justin (Eds.), \emph{Fields, Strings and Critical Phenomena},
+Les Houches, Session XLIX,
+North-Holland, Amsterdam, 1990, pp.~1--168.
+
+\bibitem{Kiritsis}
+E.B.~Kiritsis,
+\emph{Proof of the completeness of the classification of rational conformal theories with $c=1$},
+Phys. Lett. B 217 (1989), no.~4, 427--430.
+
+\bibitem{KoshidaKytola}
+S.~Koshida and K.~Kyt\"ol\"a,
+\emph{The quantum group dual of the first-row subcategory for the generic Virasoro VOA},
+Comm. Math. Phys. 389 (2022), no.~2, 1135--1213.
+
+\bibitem{LiAbelianizing}
+H.~Li,
+\emph{Abelianizing vertex algebras},
+Comm. Math. Phys. 259 (2005), no.~2, 391--411.
+
+\bibitem{McRae}
+R.~McRae,
+\emph{Twisted modules and $G$-equivariantization in logarithmic conformal field theory},
+Comm. Math. Phys. 383 (2021), no.~3, 1939--2019.
+
+\bibitem{Milas}
+A.~Milas,
+\emph{Fusion rings for degenerate minimal models},
+J. Algebra 254 (2002), no.~2, 300--335.
+
+\bibitem{Miyamoto2015}
+M.~Miyamoto,
+\emph{$C_2$-cofiniteness of cyclic-orbifold models},
+Comm. Math. Phys. 335 (2015), no.~3, 1279--1286.
+
+\bibitem{WuZhang}
+L.~Wu and L.~Zhang,
+\emph{Representations of vertex operator algebras $V_{L_2}^{S_4}$ and $V_{L_2}^{A_5}$},
+arXiv:1603.01797 [math.QA], 5 March 2016.
+
+\bibitem{Zhu}
+Y.~Zhu,
+\emph{Modular invariance of characters of vertex operator algebras},
+J. Amer. Math. Soc. 9 (1996), no.~1, 237--302.
+
+\end{thebibliography}
+
+
+\end{document}
+
