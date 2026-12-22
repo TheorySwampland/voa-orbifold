@@ -6,7 +6,7 @@ Research date: 2026-11-15. Scope: primary-source update beyond the supplied 2026
 
 Andrew Riesen’s [*Associated Varieties of Finite-Group Orbifolds*, arXiv:2611.03611v1](https://arxiv.org/abs/2611.03611v1), submitted 2026-11-02, explicitly states the universal strong-rationality result as Theorem 1.4. Its hypotheses match the task. This replaces the supplied open-status baseline with a recent claimed affirmative resolution, subject to review.
 
-The [author source](reference/arxiv-2611.03611v1/source/avo_arxiv_version_v2.tex) gives the dependency chain:
+The [author source](reference/arxiv-2611.03611v1/README.md) gives the dependency chain:
 
 | Location | Result used |
 | --- | --- |

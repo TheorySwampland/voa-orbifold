@@ -20,7 +20,7 @@ This is a reduction across all strongly rational VOAs. It does not reduce arbitr
 
 There is a useful direction in which \(C_2\)-cofiniteness transfers. Suppose \(V\) is simple of CFT type, \(G\) is finite, \(H\leq G\), and \(A=V^G\) is \(C_2\)-cofinite. Then \(B=V^H\) is \(C_2\)-cofinite.
 
-The quantum Galois decomposition, recorded in [McRae's supplied source](../input/arxiv-1910.13226v2/source/main.tex) at equation `SW-duality`, gives
+The quantum Galois decomposition, recorded in [McRae's supplied source](../input/arxiv-1910.13226v2/README.md) at equation `SW-duality`, gives
 
 \[
 V=\bigoplus_{\lambda\in\widehat G}M_\lambda\otimes V_\lambda,
@@ -28,7 +28,7 @@ V=\bigoplus_{\lambda\in\widehat G}M_\lambda\otimes V_\lambda,
 B=\bigoplus_{\lambda\in\widehat G}M_\lambda^H\otimes V_\lambda,
 \]
 
-where each \(V_\lambda\) is a simple \(A\)-module. There are finitely many summands, each with finite multiplicity. Module \(C_2\)-cofiniteness for finitely generated modules over a nonnegatively graded \(C_2\)-cofinite VOA is stated and proved in [Carnahan–Miyamoto's supplied source](../input/arxiv-1603.05645v4/source/main.tex), Lemma `lem:modules-are-c2`. Consequently \(B/C_2^A(B)\) is finite dimensional. Since
+where each \(V_\lambda\) is a simple \(A\)-module. There are finitely many summands, each with finite multiplicity. Module \(C_2\)-cofiniteness for finitely generated modules over a nonnegatively graded \(C_2\)-cofinite VOA is stated and proved in [Carnahan–Miyamoto's supplied source](../input/arxiv-1603.05645v4/README.md), Lemma `lem:modules-are-c2`. Consequently \(B/C_2^A(B)\) is finite dimensional. Since
 
 \[
 C_2^A(B)=\operatorname{span}\{a_{(-2)}b:a\in A,b\in B\}\subseteq C_2(B),

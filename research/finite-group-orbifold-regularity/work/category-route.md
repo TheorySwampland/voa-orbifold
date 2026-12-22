@@ -8,7 +8,7 @@ The October input baseline has been overtaken by Andrew Riesen's November 2 prep
 
 ## McRae's applicability
 
-Put $U=V^G$. The supplied source [McRae, arXiv:1910.13226v2](../input/arxiv-1910.13226v2/source/main.tex), subsection “Application to orbifold rationality,” states the relevant result as Corollary 4.23, with source label `cor:OrbRat`:
+Put $U=V^G$. The supplied source [McRae, arXiv:1910.13226v2](../input/arxiv-1910.13226v2/README.md), subsection “Application to orbifold rationality,” states the relevant result as Corollary 4.23, with source label `cor:OrbRat`:
 
 \[
 V\text{ strongly rational},\quad G\text{ finite},\quad U\text{ is }C_2\text{-cofinite}
