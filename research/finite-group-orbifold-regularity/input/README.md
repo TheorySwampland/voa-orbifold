@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #32](32-finite-group-orbifold-regularity.md) | [theoretical-physics-research-atlas](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/32-finite-group-orbifold-regularity.md)，提交 `c239c9d` | 本次研究目标的依据 |
+| [Physics Atlas #32](32-finite-group-orbifold-regularity.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/ACACIA0047/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/32-finite-group-orbifold-regularity.md)，提交 `c239c9d` | 本次研究目标的依据 |
 | [*Regularity of fixed-point vertex operator subalgebras*](arxiv-1603.05645v4/source/main.tex) | [arXiv:1603.05645v4](https://arxiv.org/abs/1603.05645v4) | 参考；题面所引文献 |
 | [*Twisted modules and $G$-equivariantization in logarithmic conformal field theory*](arxiv-1910.13226v2/source/main.tex) | [arXiv:1910.13226v2](https://arxiv.org/abs/1910.13226v2) | 参考；题面所引文献 |
 | [*Orbifolds of Pointed Vertex Operator Algebras I*](arxiv-2410.00809v1/source/main.tex) | [arXiv:2410.00809v1](https://arxiv.org/abs/2410.00809v1) | 参考；题面所引文献 |
